@@ -1,0 +1,163 @@
+{
+  "selected": [
+    {
+      "id": "friends",
+      "label": "Friendship"
+    },
+    {
+      "id": "care",
+      "label": "Work"
+    },
+    {
+      "id": "play",
+      "label": "Play"
+    },
+    {
+      "id": "romantic",
+      "label": "Life"
+    }
+  ],
+  "pairings": [
+    {
+      "essays": [
+        "friends",
+        "meeting"
+      ],
+      "note": "Two friends I sat across from each other at a birthday dinner now hang out without me. What would happen if we put that much thought into the guest list for a meeting?"
+    },
+    {
+      "essays": [
+        "seattle",
+        "music"
+      ],
+      "note": "In 2021, I wrote about the bands I grew up around. Five years later, the best way I could explain what I do for a living was to tell you about the bands I get to join."
+    },
+    {
+      "essays": [
+        "bike",
+        "play"
+      ],
+      "note": "I used to get on my bike after school with no idea where I was going. How much of my week still feels like that?"
+    },
+    {
+      "essays": [
+        "care",
+        "romantic"
+      ],
+      "note": "One of these starts with a board meeting. The other starts with a hotel key and a packet of wildflower seeds. Both are about the things people care enough to do without being asked."
+    },
+    {
+      "essays": [
+        "friction",
+        "code"
+      ],
+      "note": "I read on my iPad and put it down to take notes on my phone. The pause gives me a second to decide what’s worth remembering. Which parts of my job would I miss if I automated them away?"
+    }
+  ],
+  "collections": [
+    {
+      "id": "consulting",
+      "title": "Working for myself",
+      "intro": "What do people actually hire me to do? My answer has changed a few times.",
+      "essays": [
+        "nos",
+        "service",
+        "care",
+        "start",
+        "music"
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Friendship and community",
+      "intro": "On introducing people, staying in touch, and what happens when you become a regular.",
+      "essays": [
+        "friends",
+        "micro",
+        "nice",
+        "acts",
+        "appreciation",
+        "clay",
+        "seattle",
+        "maps"
+      ]
+    },
+    {
+      "id": "work",
+      "title": "How we work together",
+      "intro": "On running meetings, translating between teams, and figuring out what to leave to a machine.",
+      "essays": [
+        "collab",
+        "rates",
+        "meeting",
+        "code",
+        "clean",
+        "founders",
+        "covid"
+      ]
+    },
+    {
+      "id": "organizations-as-ecosystems",
+      "title": "Organizations as Ecosystems",
+      "intro": "Five essays on how organizations notice things, learn, and change. I’d read these in order.",
+      "essays": [
+        "welcome",
+        "layers",
+        "debt",
+        "tools",
+        "garden"
+      ],
+      "references": "https://behzod.com/oae"
+    },
+    {
+      "id": "life",
+      "title": "How I spend my time",
+      "intro": "On bikes, cameras, games, and a few questions that keep following me around.",
+      "essays": [
+        "bike",
+        "play",
+        "romantic",
+        "sleep",
+        "photo",
+        "phrases"
+      ]
+    },
+    {
+      "id": "studio",
+      "title": "Years at the studio",
+      "intro": "Four letters about running Yet Another Studio, written along the way.",
+      "essays": [
+        "review1",
+        "review2",
+        "review3",
+        "review4"
+      ]
+    },
+    {
+      "id": "triangle",
+      "title": "The Triangle Factory",
+      "intro": "Two accounts of my time at Vercel, written ten months apart.",
+      "essays": [
+        "thirty",
+        "eleven"
+      ]
+    },
+    {
+      "id": "maekan",
+      "title": "MAEKAN briefing intros",
+      "intro": "Short pieces I wrote to open the MAEKAN newsletter in 2021.",
+      "essays": [
+        "nice",
+        "patina",
+        "resilience",
+        "pictures",
+        "fashion",
+        "micro",
+        "energy",
+        "acts",
+        "home",
+        "friction"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "bdc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs && node src/check.mjs",
+    "test": "npm run build"
+  }
+}

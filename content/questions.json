@@ -1,0 +1,52 @@
+[
+  {
+    "id": "read-together",
+    "title": "What’s worth doing together?",
+    "project": "When you get stuck, who do you turn to first? For <a href=\"https://whyworktogether.com/\">Why Work Together</a>, my collaborators at Notion and I asked more than 3,000 people how AI is changing their relationships at work.",
+    "intro": "I’d start with the feeling of a good collaboration. Then ask what it costs to get the wrong people in the room, and what happens when we ask a machine instead.",
+    "essays": [
+      "collab",
+      "meeting",
+      "code",
+      "clean"
+    ]
+  },
+  {
+    "id": "read-independence",
+    "title": "How do we design a working life?",
+    "project": "I love working for myself. I don’t particularly like working by myself. <a href=\"/now#going-solo\">Going Solo, together</a> is an experiment in building an independent working life in good company.",
+    "intro": "The first piece is about choosing what to turn down. The others are about what that leaves room for.",
+    "essays": [
+      "nos",
+      "service",
+      "care",
+      "play",
+      "music"
+    ]
+  },
+  {
+    "id": "read-friendship",
+    "title": "How do interesting people find one another?",
+    "project": "For the <a href=\"https://goeastfellowship.com/\">GO EAST Train Fellowship</a>, I helped put twelve writers on a train from San Francisco to Chicago to ask who technological progress is for. I’m curious about who stayed in touch after Chicago. Those are the stories I’m hoping to tell with <a href=\"/now#in-good-orbits\">In Good Orbits</a>.",
+    "intro": "A birthday dinner, a shared song, a local music scene. These are a few of the ways I’ve seen people become part of each other’s lives.",
+    "essays": [
+      "friends",
+      "acts",
+      "micro",
+      "seattle"
+    ]
+  },
+  {
+    "id": "read-learning",
+    "title": "How do organizations learn?",
+    "project": "What has to happen for something a researcher hears on Tuesday to change a decision a team makes on Friday? That question runs through <a href=\"/writing#organizations-as-ecosystems\">Organizations as Ecosystems</a> and the courses I teach at <a href=\"https://www.reforge.com/profiles/behzod-sirjani\">Reforge</a>.",
+    "intro": "How does something one person notices become something a whole team can act on? I’d read these alongside Organizations as Ecosystems.",
+    "essays": [
+      "rates",
+      "founders",
+      "layers",
+      "tools",
+      "garden"
+    ]
+  }
+]
