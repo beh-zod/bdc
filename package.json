@@ -5,8 +5,5 @@
   "scripts": {
     "build": "node src/build.mjs && node src/check.mjs",
     "test": "npm run build"
-  },
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1"
   }
 }

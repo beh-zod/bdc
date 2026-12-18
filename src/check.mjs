@@ -1,4 +1,4 @@
-// Fail the preview build on a broken local link, invalid archive, or missing asset.
+// Check the generated site before publishing either a preview or production.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
@@ -10,6 +10,8 @@ const urls = Object.values(essays).map(e => e.url);
 const routes = ['/', '/now', '/maas', '/writing', '/photography', '/principles', '/bio', '/404', ...urls, ...stories.map(s => s.url)];
 const pages = new Map();
 const matches = (source, pattern) => [...source.matchAll(pattern)].map(m => m[1]);
+const production = process.env.INDEX_SITE === 'true';
+const analytics = '/_vercel/insights/script.js';
 
 for (const route of routes) {
   const path = route === '/404' ? 'dist/404.html' : 'dist' + (route === '/' ? '' : route) + '/index.html';
@@ -22,7 +24,13 @@ for (const route of routes) {
   assert(!html.includes('{{'), `Unresolved template at ${route}`);
   const canonical = matches(html, /rel="canonical" href="([^"]+)"/g);
   assert.deepEqual(canonical, route === '/404' ? [] : ['https://behzod.com' + route], route);
-  assert.equal(html.includes('noindex'), process.env.INDEX_SITE !== 'true' || route === '/404', route);
+  assert.equal(html.includes('noindex'), !production || route === '/404', route);
+  const scripts = [];
+  if (route === '/writing') scripts.push('/writing.js');
+  if (route.startsWith('/photography/')) scripts.push('/photography.js');
+  if (production) scripts.push(analytics);
+  assert.deepEqual(matches(html, /(<script\b[^>]*>[\s\S]*?<\/script>)/gi),
+    scripts.map(src => `<script defer src="${src}"></script>`), `Unexpected or missing script at ${route}`);
   if (route.startsWith('/writing/')) {
     assert(html.includes('<article>') && html.includes('<time datetime='));
     const article = html.split('<article>')[1].split('</article>')[0];
@@ -31,7 +39,7 @@ for (const route of routes) {
     for (let i = 1; i < levels.length; i++) {
       assert(levels[i] <= levels[i - 1] + 1, `Skipped heading level at ${route} before H${levels[i]}`);
     }
-    assert(!/squarespace-cdn|<script|sqs-block/i.test(html), route);
+    assert(!/squarespace-cdn|sqs-block/i.test(html) && !/<script\b/i.test(article), route);
     for (const srcset of matches(html, / srcset="([^"]+)"/g)) {
       for (const src of srcset.split(', ')) assert(existsSync('dist' + src.split(' ')[0]), src);
     }
@@ -41,7 +49,7 @@ for (const route of routes) {
 for (const [route, { html }] of pages) {
   for (const href of matches(html, / (?:href|src)="([^"]+)"/g)) {
     assert(!/^(?:https?:\/\/(?:www\.)?behzod\.com)?\/(?:blog|oae|organizations-as-ecosystems|angel|now-ish)(?:[?#/]|$)/.test(href), `Legacy URL ${href} on ${route}`);
-    if (/^(?:https?:|mailto:)/.test(href)) continue;
+    if (/^(?:https?:|mailto:)/.test(href) || href === analytics) continue; // Served by Vercel.
     const [path, hash] = href.split('#');
     const target = pages.get(path || route);
     if (target) {
@@ -82,7 +90,7 @@ for (const { id, essays: ids, order } of collections) {
   if (order !== 'manual') expected.sort((a, b) => Date.parse(timestamp(b)) - Date.parse(timestamp(a)));
   assert.deepEqual(links, expected.map(e => e.url), `Check essay membership and order in ${id}`);
 }
-assert(!pages.get('/').html.match(/<(?:img|script)\b/), 'Keep the homepage text only');
+assert(!pages.get('/').html.match(/<img\b/i), 'Keep the homepage text only');
 const files = readdirSync('content/writing').filter(file => file.endsWith('.html'));
 assert.deepEqual(files.sort(), Object.values(essays).map(e => e.slug + '.html').sort());
 const sitemap = matches(read('dist/sitemap.xml'), /<loc>([^<]+)<\/loc>/g);
