@@ -88,6 +88,7 @@ function document(id, title, description, path, body, date) {
   ${id === 'story' ? '<script defer src="/photography.js"></script>' : ''}
   ${id === 'writing' ? '<script defer src="/writing.js"></script>' : ''}
   ${preview ? '' : '<script defer src="/_vercel/insights/script.js"></script>'}
+  ${preview ? '' : '<script defer src="/_vercel/speed-insights/script.js"></script>'}
 </head>
 <body>
   <a class="skip" href="#${id}">Skip to content</a>

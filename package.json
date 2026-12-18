@@ -5,5 +5,8 @@
   "scripts": {
     "build": "node src/build.mjs && node src/check.mjs",
     "test": "npm run build"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
   }
 }
