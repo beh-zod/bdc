@@ -41,6 +41,9 @@
   --muted: #b4b1b2;
   --faint: #3b393d;
   color-scheme: dark;
+  /* Keep the page centered as the archive expands and collapses. */
+  overflow-y: scroll;
+  scrollbar-gutter: stable both-edges;
 }
 @media (max-width: 767px) {
   :root {
