@@ -10,16 +10,17 @@
   margin-top: clamp(36px, 5vw, 60px);
 }
 @media (min-width: 768px) {
-  /* Shift the whole right column without increasing the space between rows. */
   .stories {
-    --column-offset: min(9vw, 112px);
+    /* Let only the covers extend beyond the site's 1040px content area. */
+    --grid-width: min(92vw, 1590px);
+    --column-offset: min(13.5vw, 172px);
+    margin-inline: calc((100% - var(--grid-width)) / 2);
+    align-items: center;
+    gap: min(6.5vw, 96px) min(8vw, 124px);
     padding-bottom: var(--column-offset);
   }
-  .stories li:nth-child(even) {
-    margin-top: clamp(34px, 5vw, 60px);
-    translate: 0 var(--column-offset);
-  }
-  .stories li:nth-child(2) { margin-top: clamp(70px, 9vw, 118px) }
+  .stories li:nth-child(even) { translate: 0 var(--column-offset) }
+  .stories li:nth-child(2) { margin-top: min(3vw, 48px) }
 }
 .stories a { display: block; text-decoration: none }
 .cover, .photo-row { display: flex; align-items: flex-start; gap: 8px }

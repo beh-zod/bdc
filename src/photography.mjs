@@ -10,10 +10,13 @@ export const stories = JSON.parse(read('.json')).map(story => ({
 
 export function photography(template) {
   const covers = stories.map(({ url, title, photos, cover, slug }, index) => {
+    const column = index % 2 === 0 ? 'min(39vw, 676px)' : 'min(46vw, 793px)';
+    const sizes = `(max-width: 767px) ${88 / cover.length}vw, calc(${column} / ${cover.length})`;
     const images = cover.map(n => {
       const { width, height } = photos[n - 1];
       const source = '/photos/' + slug + '/' + String(n).padStart(2, '0');
       return `<img src="${source}-small.webp" alt="" width="${width}" height="${height}"
+        srcset="${source}-small.webp 600w, ${source}.webp ${width}w" sizes="${index < 2 ? '' : 'auto, '}${sizes}"
         style="--ratio: ${width / height}" ${index < 2 ? '' : 'loading="lazy"'} decoding="async">`;
     });
     return `<li><a href="${url}">
