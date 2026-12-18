@@ -43,9 +43,10 @@ Use each level under its parent. The build checks for skipped levels. Sizes belo
 
 - `/writing` lists every essay. Browsing choices are shareable fragments such as `/writing#2024`, `/writing#read-friendship` and `/writing#organizations-as-ecosystems`. The last one includes the five original essays and six references.
 - Each essay has one URL at `/writing/my-essay`. Keep the slug stable when editing a title or moving it between collections. If you rename a slug, add a permanent redirect for the previous URL and update any matching legacy redirects.
-- `vercel.json` sends old post links, categories, tags and the two feeds to their new destinations. Keep the feed conditions and the exceptions for renamed slugs above the general rules. The old `/maas` resource page is separate from the essay.
+- `vercel.json` sends old post links, categories, tags and the two feeds to their new destinations. Keep the feed conditions and the exceptions for renamed slugs above the general rules.
+- `/now-ish` redirects permanently to `/now`. The retired `/angel` URL returns the custom 404. The standalone `/maas` reading list links to the essay at `/writing/me-as-a-service`.
 - `/writing/feed.xml` contains the full archive. `/writing/organizations-as-ecosystems.xml` preserves the series feed. Both feeds and `/sitemap.xml` use the intended public origin `https://behzod.com`. The XML sitemap includes only canonical HTML pages. The preview uses noindex and leaves the sitemap out of robots.txt.
 
 ## Before moving the domain
 
-Migrate the remaining standalone pages, including `/angel` and `/maas`. Review the public copy and image rights. Check redirects on the final host. Set `INDEX_SITE=true` for production only when ready to index and redeploy. Keep existing mail and verification records intact at cutover.
+Review the public copy and image rights. Check redirects on the final host. Set `INDEX_SITE=true` for production only when ready to index and redeploy. Keep existing mail and verification records intact at cutover.

@@ -7,7 +7,7 @@ import { stories } from './photography.mjs';
 
 const read = path => readFileSync(path, 'utf8');
 const urls = Object.values(essays).map(e => e.url);
-const routes = ['/', '/now', '/writing', '/photography', '/principles', '/bio', '/404', ...urls, ...stories.map(s => s.url)];
+const routes = ['/', '/now', '/maas', '/writing', '/photography', '/principles', '/bio', '/404', ...urls, ...stories.map(s => s.url)];
 const pages = new Map();
 const matches = (source, pattern) => [...source.matchAll(pattern)].map(m => m[1]);
 
@@ -40,7 +40,7 @@ for (const route of routes) {
 }
 for (const [route, { html }] of pages) {
   for (const href of matches(html, / (?:href|src)="([^"]+)"/g)) {
-    assert(!/^(?:https?:\/\/(?:www\.)?behzod\.com)?\/(?:blog|oae|organizations-as-ecosystems)(?:[?#/]|$)/.test(href), `Legacy URL ${href} on ${route}`);
+    assert(!/^(?:https?:\/\/(?:www\.)?behzod\.com)?\/(?:blog|oae|organizations-as-ecosystems|angel|now-ish)(?:[?#/]|$)/.test(href), `Legacy URL ${href} on ${route}`);
     if (/^(?:https?:|mailto:)/.test(href)) continue;
     const [path, hash] = href.split('#');
     const target = pages.get(path || route);
@@ -96,6 +96,9 @@ for (const [file, expected] of [['feed', urls], [series.id, series.essays.map(k 
   assert(!xml.includes('Invalid Date'));
 }
 const { redirects } = JSON.parse(read('vercel.json'));
+assert(redirects.some(r => r.source === '/now-ish' && r.destination === '/now' && r.permanent), 'Missing permanent /now-ish redirect');
+assert(!redirects.some(r => r.source === '/angel') && !existsSync('dist/angel'), 'Retired /angel should return 404');
+assert(pages.get('/maas').html.includes('href="/writing/me-as-a-service"'), 'Link the resource page to the essay');
 for (const { source, destination } of redirects) {
   if (source.includes(':slug')) continue;
   const [path, hash] = destination.split('#');

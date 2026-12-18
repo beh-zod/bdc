@@ -7,7 +7,8 @@ const preview = process.env.INDEX_SITE !== 'true';
 const fragment = id => readFileSync(`content/${id}.html`, 'utf8');
 const pages = [
   ['home', 'Behzod Sirjani', 'I’m interested in the things we do for one another, the things we can only do together, and the things we wouldn’t want to delegate even if we could.'],
-  ['now', 'Now', 'What I’m working on, thinking about, and making time for in Seattle. Plus a few requests for introductions.'],
+  ['now', 'Now', 'What I’m working on and thinking about in Seattle, plus a few requests for introductions.'],
+  ['maas', 'Me-As-A-Service', 'A few essays, annual reflections and interviews to read, listen to or watch before we talk about working for yourself.'],
   ['writing', 'Writing', 'Pairs of essays and an archive of writing by Behzod Sirjani, organized by year, question, and collection.'],
   ['photography', 'Photography', 'Portraits, concerts, friends, and places I’ve been with a camera.'],
   ['principles', 'Things I’m trying to live by', 'A few personal principles about friendship, work, time, and what we choose to do together.'],
