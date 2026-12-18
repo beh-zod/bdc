@@ -143,7 +143,8 @@ main { margin: auto; max-width: 680px }
 .entry > h3 { margin-bottom: 6px }
 .entry + .entry { margin-top: 32px }
 .principle { line-height: 1.2; margin-bottom: 10px }
-.beliefs .entry + .entry { margin-top: 2em }
+.beliefs { list-style: none }
+.beliefs li + li { margin-top: 2em }
 .qtop { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 6px }
 .read { white-space: nowrap; color: var(--pink); text-decoration: none }
 .read:hover { text-decoration: underline }
@@ -320,4 +321,46 @@ figcaption { margin-top: 12px; gap: 6px }
   header nav { width: 100% }
   header { padding: 11px 0 8px; gap: 0 }
   .years, .modes { gap: 2px }
+}
+
+/* Keep the five ideas together on phones, with the footer still available below. */
+@media (max-width: 767px) {
+  .site:has(> #principles) { width: min(100% - 40px, 570px) }
+  .site:has(> #principles) header { align-items: center; padding-block: 7px; column-gap: 10px }
+  .site:has(> #principles) header nav { width: auto; gap: 16px; font-size: .75rem; line-height: 1.35 }
+  .site:has(> #principles) .name { font-weight: 500; letter-spacing: -.02em }
+  #principles {
+    --idea-gap: 15px;
+    padding-top: 24px;
+    font-size: 1rem;
+    line-height: 1.38;
+    letter-spacing: -.012em;
+  }
+  #principles .title { margin-bottom: 11px }
+  #principles h1 { font-size: 1.75rem; font-weight: 500; line-height: 1.08; letter-spacing: -.036em }
+  .beliefs { margin-top: 19px; padding-top: 0; border: 0 }
+  .beliefs li { position: relative; padding-left: 1rem; text-wrap: pretty }
+  .beliefs li + li { margin-top: var(--idea-gap) }
+  .beliefs li::before {
+    content: "";
+    position: absolute;
+    top: .54em;
+    left: 1px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--pink);
+  }
+  .principle, .beliefs p { display: inline }
+  .principle { font: inherit; font-weight: 665; letter-spacing: -.014em; text-wrap: inherit; margin: 0 }
+  .beliefs a { text-underline-offset: 3px }
+  #principles + footer { margin-top: max(56px, 12svh) }
+}
+@media (min-width: 385px) and (max-width: 767px) and (min-height: 780px) {
+  #principles { --idea-gap: 18px; padding-top: 26px; line-height: 1.46 }
+  #principles .title { margin-bottom: 13px }
+  .beliefs { margin-top: 22px }
+}
+@media (min-width: 410px) and (max-width: 767px) and (min-height: 850px) {
+  #principles { --idea-gap: 20px; font-size: var(--size-body) }
 }
