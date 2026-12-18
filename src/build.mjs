@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { article, collections, essays, escape, homepage, newestFirst, timestamp, writing } from './writing.mjs';
+import { photography, photoStory, stories } from './photography.mjs';
 
 const origin = 'https://behzod.com';
 const preview = process.env.INDEX_SITE !== 'true';
@@ -17,6 +18,7 @@ const pages = [
 function content(id) {
   if (id === 'home') return homepage(fragment(id));
   if (id === 'writing') return writing();
+  if (id === 'photography') return photography(fragment(id));
   if (id === '404') return `<div class="title"><h1>Page not found</h1></div>
     <p>Try the <a href="/writing">writing archive</a> or <a href="/">head home</a>.</p>`;
   return fragment(id);
@@ -28,7 +30,8 @@ function document(id, title, description, path, body, date) {
   const name = id === 'home' ? title : `${title} — Behzod Sirjani`;
   const nav = (path, text, cls = '') => {
     const href = path === 'home' ? '/' : '/' + path;
-    return `<a href="${href}"${id === path ? ' aria-current="page"' : isEssay && path === 'writing' ? ' aria-current="true"' : ''}${cls ? ' class="' + cls + '"' : ''}>${text}</a>`;
+    const parent = (isEssay && path === 'writing') || (id === 'story' && path === 'photography');
+    return `<a href="${href}"${id === path ? ' aria-current="page"' : parent ? ' aria-current="true"' : ''}${cls ? ' class="' + cls + '"' : ''}>${text}</a>`;
   };
   return `<!doctype html>
 <html lang="en">
@@ -49,6 +52,8 @@ function document(id, title, description, path, body, date) {
   <meta name="author" content="Behzod Sirjani">` : ''}
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
+  ${id === 'story' || id === 'photography' ? '<link rel="stylesheet" href="/photography.css">' : ''}
+  ${id === 'story' ? '<script defer src="/photography.js"></script>' : ''}
   ${id === 'writing' ? '<script defer src="/writing.js"></script>' : ''}
 </head>
 <body>
@@ -85,6 +90,11 @@ cpSync('assets', 'dist', { recursive: true });
 for (const [id, title, description] of pages) {
   const path = id === 'home' ? '/' : '/' + id;
   publish(path, document(id, title, description, path, content(id)));
+}
+
+for (const [index, story] of stories.entries()) {
+  const { url, title, description } = story;
+  publish(url, document('story', title, description, url, photoStory(story, index)));
 }
 
 const bodies = new Map();

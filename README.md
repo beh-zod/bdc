@@ -1,7 +1,7 @@
 # bdc
 Behzod dot com
 
-A parallel build of [behzod.com](https://behzod.com). Six static pages, a writing archive with 44 locally hosted essays, a custom 404, and a small script that enhances the archive. The galleries still link out to the original site.
+A parallel build of [behzod.com](https://behzod.com). The site serves 44 essays and eight photo stories with 161 photographs locally.
 
 ## Preview
 
@@ -15,6 +15,7 @@ For Vercel, import the repository root using the Other preset. `vercel.json` pro
 - `content/questions.json` pairs each homepage question with its projects, introduction, and ordered reading list. The ID is also the fragment on `/writing`.
 - `content/essays.json` holds titles, permanent slugs, dates, descriptions and old RSS identifiers. Each short key identifies one essay. The essay bodies live in `content/writing/` and images in `assets/writing/`.
 - `content/writing.json` also contains the four homepage picks and five essay pairings.
+- `content/photography.json` sets the gallery order and cover photos. In `content/photography/<slug>.html`, use `{{photos:1-2}}` for a row or `<figure>{{photos:3}}</figure>` for a single photo. Number photos starting at 1 in the order listed in the story’s JSON file.
 - `assets/site.css` sets the typography, colors, and responsive layout. The shared sizes for page titles, section headings, body copy, and labels are 48/28/18/13px on desktop and 36/24/17/13px on mobile. Only essay subsections add a size between section headings and body copy.
 - The typefaces match [Yet Another Studio](https://yetanother.studio/). Geist and Geist Mono are served locally under the [SIL Open Font License](assets/fonts/LICENSE.txt). Georgia provides italic emphasis.
 - `src/build.mjs` renders the shared layout. `src/writing.mjs` renders the lists. `src/check.mjs` checks all local page links, IDs, assets, and archive membership as part of the build.
@@ -47,4 +48,4 @@ Use each level under its parent. The build checks for skipped levels. Sizes belo
 
 ## Before moving the domain
 
-Migrate the galleries and remaining standalone pages, including `/angel` and `/maas`. Review the public copy and image rights. Check redirects on the final host. Set `INDEX_SITE=true` for production only when ready to index and redeploy. Keep existing mail and verification records intact at cutover.
+Migrate the remaining standalone pages, including `/angel` and `/maas`. Review the public copy and image rights. Check redirects on the final host. Set `INDEX_SITE=true` for production only when ready to index and redeploy. Keep existing mail and verification records intact at cutover.

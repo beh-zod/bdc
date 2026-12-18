@@ -9,9 +9,19 @@ export const stories = JSON.parse(read('.json')).map(story => ({
 }));
 
 export function photography(template) {
-  const rows = stories.map(({ url, title, photos }) =>
-    `<li><a class="row" href="${url}"><span>${escape(title)}</span><small>${photos.length} photos →</small></a></li>`);
-  return template.replace('{{stories}}', () => `<ul class="rows">${rows.join('\n')}</ul>`);
+  const covers = stories.map(({ url, title, photos, cover, slug }, index) => {
+    const images = cover.map(n => {
+      const { width, height } = photos[n - 1];
+      const source = '/photos/' + slug + '/' + String(n).padStart(2, '0');
+      return `<img src="${source}-small.webp" alt="" width="${width}" height="${height}"
+        style="--ratio: ${width / height}" ${index < 2 ? '' : 'loading="lazy"'} decoding="async">`;
+    });
+    return `<li><a href="${url}">
+      <span class="cover">${images.join('\n')}</span>
+      <span class="legend"><span>${escape(title)}</span><small>${photos.length} photos →</small></span>
+    </a></li>`;
+  });
+  return template.replace('{{stories}}', () => `<ul class="stories">${covers.join('\n')}</ul>`);
 }
 
 function frame(story, n, solo) {
@@ -19,7 +29,7 @@ function frame(story, n, solo) {
   const path = '/photos/' + story.slug + '/' + String(n).padStart(2, '0');
   const ratio = (width / height).toFixed(4);
   const source = solo ? `srcset="${path}-small.webp 600w, ${path}.webp ${width}w" sizes="(max-width: 680px) 88vw, 540px"` : '';
-  return `<a class="frame" href="${path}.webp" style="--ratio: ${ratio}"${itemId ? ` data-item="${escape(itemId)}"` : ''}>
+  return `<a class="frame" href="${path}.webp" style="--ratio: ${ratio}"${width > height ? ' data-wide' : ''}${itemId ? ` data-item="${escape(itemId)}"` : ''}>
       <img src="${path}-small.webp" ${source} width="${width}" height="${height}"
         alt="${escape(alt)}" ${n === 1 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
     </a>`;
@@ -36,7 +46,7 @@ export function photoStory(story, index) {
   });
   return `<div class="dateline">
     <a href="/photography">← Photography</a>
-    <span>${photos.length} photos</span>
+    <span>${story.dateline ? escape(story.dateline) + ' · ' : ''}${photos.length} photos</span>
   </div>
   <h1>${escape(title)}</h1>
   <div class="prose">${body}</div>

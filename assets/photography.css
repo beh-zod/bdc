@@ -1,0 +1,77 @@
+#photography, #story { max-width: none; overflow-wrap: anywhere }
+.photo-intro, .photo-note, #story > :is(.dateline, h1, aside),
+#story .prose > :not(.photo-row) { max-width: 680px; margin-inline: auto }
+.photo-intro p { margin-top: 24px }
+.photo-note { margin-top: clamp(56px, 8vw, 104px) }
+.stories {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: clamp(42px, 6vw, 80px) 6%;
+  list-style: none;
+  margin-top: clamp(36px, 5vw, 60px);
+}
+.stories li:nth-child(even) { margin-top: clamp(34px, 5vw, 60px) }
+.stories li:nth-child(2) { margin-top: clamp(70px, 9vw, 118px) }
+.stories a { display: block; text-decoration: none }
+.cover, .photo-row { display: flex; align-items: flex-start; gap: 8px }
+.cover img, .frame { min-width: 0; flex: calc(100 * var(--ratio)) 1 0%; height: auto }
+.legend {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 12px;
+  font-weight: var(--weight-list);
+  line-height: 1.35;
+}
+.legend small { white-space: nowrap }
+.stories a:is(:hover,:focus-visible) small { color: var(--pink) }
+
+/* Rows use the aspect ratios of their images as relative widths. */
+#story { padding-top: clamp(24px, 4vw, 48px) }
+#story h1 { line-height: 1.09; margin-bottom: clamp(28px, 4vw, 40px) }
+#story .prose > figure { max-width: 540px }
+#story .prose > :first-child { margin-top: 0 }
+.photo-row { margin-block: clamp(32px, 4vw, 48px) }
+.photo-row:has(+ .photo-row) { margin-bottom: 0 }
+.photo-row + .photo-row { margin-top: 8px }
+.photo-row + h2 { padding-top: .35em }
+.frame { display: block; cursor: zoom-in }
+.frame img { width: 100% }
+#story .related { margin-top: 60px }
+#story .related p:last-child { margin-top: 20px }
+
+html:has(#viewer[open]) { overflow: hidden }
+#viewer, #viewer::backdrop { background: var(--paper) }
+#viewer {
+  border: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(10px, env(safe-area-inset-bottom));
+  color: var(--ink);
+}
+#viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px }
+.viewer-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; touch-action: pinch-zoom; cursor: zoom-out }
+.viewer-stage img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; cursor: auto }
+.viewer-bar { display: flex; align-items: center; justify-content: center; gap: 12px; position: relative }
+.viewer-bar button { width: 44px; font-size: var(--size-heading); line-height: 1 }
+.viewer-bar button:last-child { position: absolute; right: 0 }
+.viewer-bar output { min-width: 8ch; font: 400 var(--size-label)/1 var(--font-label); text-align: center }
+
+@media (max-width: 767px) {
+  .stories { grid-template-columns: minmax(0, 1fr) }
+  .stories li:nth-child(even) { margin-top: 0 }
+  .legend { margin-top: 10px }
+  .cover, .photo-row { gap: 5px }
+  .photo-row + .photo-row { margin-top: 5px }
+  .photo-row:has(:nth-child(4)) { flex-wrap: wrap }
+  .photo-row:has(:nth-child(4)) .frame { flex-basis: 40% }
+  #story .dateline { gap: 0 10px }
+}
+@media (max-width: 500px) {
+  .photo-row:has([data-wide]) { flex-wrap: wrap }
+  .photo-row [data-wide] { flex-basis: 100% }
+}

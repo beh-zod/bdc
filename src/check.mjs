@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 import { essays, collections, timestamp } from './writing.mjs';
+import { stories } from './photography.mjs';
 
 const read = path => readFileSync(path, 'utf8');
 const urls = Object.values(essays).map(e => e.url);
-const routes = ['/', '/now', '/writing', '/photography', '/principles', '/bio', '/404', ...urls];
+const routes = ['/', '/now', '/writing', '/photography', '/principles', '/bio', '/404', ...urls, ...stories.map(s => s.url)];
 const pages = new Map();
 const matches = (source, pattern) => [...source.matchAll(pattern)].map(m => m[1]);
 
@@ -47,6 +48,17 @@ for (const [route, { html }] of pages) {
       assert(path.startsWith('/') && existsSync('dist' + path), `Broken link ${href} on ${route}`);
     }
   }
+}
+for (const { url, slug, photos } of stories) {
+  const { html } = pages.get(url);
+  assert(pages.get('/photography').html.includes(`href="${url}"`), `Missing gallery link: ${url}`);
+  assert(!/squarespace-cdn|sqs-block/.test(html), url);
+  const links = matches(html, /class="frame" href="([^"]+)"/g);
+  const expected = photos.map((photo, i) => {
+    assert(photo.alt.trim() && photo.width > 0 && photo.height > 0, `Invalid photo in ${slug}`);
+    return '/photos/' + slug + '/' + String(i + 1).padStart(2, '0') + '.webp';
+  });
+  assert.deepEqual(links, expected, `Missing or misplaced photos in ${slug}`);
 }
 const fonts = matches(read('dist/site.css'), /url\(['"]?(\/fonts\/[^'")]+\.woff2)/g);
 for (const file of fonts) {

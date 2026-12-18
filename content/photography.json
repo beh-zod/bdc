@@ -1,42 +1,76 @@
 [
   {
-    "slug": "my-piece-unique-from-unimatic",
-    "title": "My Pièce Unique from Unimatic",
-    "description": "I worked with the team at Unimatic to create a custom watch. This page talks about Unimatic, my inspiration, and the final product."
-  },
-  {
-    "slug": "max-dhrithi-wedding",
-    "title": "Max & Dhrithi’s Wedding",
-    "description": "If you’re ever invited to an Indian wedding, go! Especially if that wedding is in India."
-  },
-  {
     "slug": "in-the-studio-with-catherine-ko-chen",
     "title": "In the studio with Catherine Ko Chen",
-    "description": "Catherine Ko Chen is an artist and researcher in London. This is a small glimpse into her incredible space."
+    "description": "Catherine Ko Chen is an artist and researcher in London. This is a small glimpse into her incredible space.",
+    "cover": [
+      1
+    ],
+    "dateline": "London, September 2022"
   },
   {
     "slug": "atx-to-la",
     "title": "ATX to LA",
-    "description": "In May 2022, my friend Kunal moved from Austin to LA. These are photos from our drive."
+    "description": "In May 2022, my friend Kunal moved from Austin to LA. These are photos from our drive.",
+    "cover": [
+      2,
+      41
+    ],
+    "dateline": "Austin to Los Angeles, May 2022"
+  },
+  {
+    "slug": "max-dhrithi-wedding",
+    "title": "Max & Dhrithi’s Wedding",
+    "description": "If you’re ever invited to an Indian wedding, go! Especially if that wedding is in India.",
+    "cover": [
+      7,
+      22
+    ],
+    "dateline": "Bangalore, India"
   },
   {
     "slug": "friendswithbikes-jerseys",
     "title": "Friends With Bikes – Jerseys",
-    "description": "Photographs of the Friends With Bikes jerseys in San Francisco."
+    "description": "Photographs of the Friends With Bikes jerseys in San Francisco.",
+    "cover": [
+      9,
+      13
+    ],
+    "dateline": "San Francisco"
+  },
+  {
+    "slug": "my-piece-unique-from-unimatic",
+    "title": "My Pièce Unique from Unimatic",
+    "description": "I worked with the team at Unimatic to create a custom watch. This page talks about Unimatic, my inspiration, and the final product.",
+    "cover": [
+      1
+    ]
   },
   {
     "slug": "slack",
     "title": "Slack",
-    "description": "Photos from Slack's new office at 500 Howard Street in San Francisco."
+    "description": "Photos from Slack's new office at 500 Howard Street in San Francisco.",
+    "cover": [
+      4,
+      9
+    ],
+    "dateline": "San Francisco"
   },
   {
     "slug": "portraits",
     "title": "Portraits",
-    "description": "Portraits by Behzod Sirjani, in the studio and out in the world."
+    "description": "Portraits by Behzod Sirjani, in the studio and out in the world.",
+    "cover": [
+      8,
+      9
+    ]
   },
   {
     "slug": "concerts",
     "title": "Concerts",
-    "description": "Photographs from the crowd, the wings, and the stage by Behzod Sirjani."
+    "description": "Photographs from the crowd, the wings, and the stage by Behzod Sirjani.",
+    "cover": [
+      4
+    ]
   }
 ]
