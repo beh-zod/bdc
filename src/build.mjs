@@ -1,5 +1,5 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { article, collections, essays, escape, homepage, timestamp, writing } from './writing.mjs';
+import { article, collections, essays, escape, homepage, newestFirst, timestamp, writing } from './writing.mjs';
 
 const origin = 'https://behzod.com';
 const preview = process.env.INDEX_SITE !== 'true';
@@ -106,8 +106,7 @@ writeFileSync('dist/robots.txt', preview
   : `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 
 function feed(file, title, href, ids) {
-  const items = [...ids].sort((a, b) => Date.parse(timestamp(essays[b])) - Date.parse(timestamp(essays[a])));
-  const entries = items.map(id => {
+  const entries = newestFirst(ids).map(id => {
     const e = essays[id];
     const body = bodies.get(id)
       .replace(/ (src|href)="\//g, ` $1="${origin}/`)

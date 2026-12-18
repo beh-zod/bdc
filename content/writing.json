@@ -58,7 +58,7 @@
     {
       "id": "consulting",
       "title": "Working for myself",
-      "intro": "What do people actually hire me to do? My answer has changed a few times.",
+      "intro": "Reflections on what I do and the postures and perspectives I try to bring into the work.",
       "essays": [
         "nos",
         "service",
@@ -85,7 +85,7 @@
     {
       "id": "work",
       "title": "How we work together",
-      "intro": "On running meetings, translating between teams, and figuring out what to leave to a machine.",
+      "intro": "On running meetings, translating between teams, and figuring out what to leave to our new robot colleagues.",
       "essays": [
         "collab",
         "rates",

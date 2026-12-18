@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
-import { essays, collections } from './writing.mjs';
+import { essays, collections, timestamp } from './writing.mjs';
 
 const read = path => readFileSync(path, 'utf8');
 const urls = Object.values(essays).map(e => e.url);
@@ -59,6 +59,14 @@ const collected = new Set(collections.flatMap(c => c.essays));
 assert.deepEqual(collected, new Set(Object.keys(essays)), 'Every essay should have a collection');
 const archive = pages.get('/writing').html.split('data-mode="year"')[1].split('data-mode="question"')[0];
 assert.deepEqual(matches(archive, /class="row" href="([^"]+)"/g).sort(), urls.sort());
+const collectionView = pages.get('/writing').html.split('data-mode="collection"')[1];
+for (const { id, essays: ids } of collections) {
+  const list = collectionView.split(`<details id="${id}">`)[1]?.split('</details>')[0];
+  assert(list, `Missing collection: ${id}`);
+  const links = matches(list, /class="row" href="([^"]+)"/g);
+  const expected = ids.map(key => essays[key]).sort((a, b) => Date.parse(timestamp(b)) - Date.parse(timestamp(a)));
+  assert.deepEqual(links, expected.map(e => e.url), `Check essay membership and newest-first order in ${id}`);
+}
 assert(!pages.get('/').html.match(/<(?:img|script)\b/), 'Keep the homepage text only');
 const files = readdirSync('content/writing').filter(file => file.endsWith('.html'));
 assert.deepEqual(files.sort(), Object.values(essays).map(e => e.slug + '.html').sort());

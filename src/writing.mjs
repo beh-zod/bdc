@@ -19,6 +19,11 @@ function row(id, label) {
 // A new essay may use just the local calendar date. Keep original timestamps for RSS.
 export const timestamp = ({ date }) => date.length === 10 ? date + 'T12:00:00Z' : date;
 
+// Keep the original collection order for the reading suggestions on essay pages.
+export function newestFirst(ids) {
+  return [...ids].sort((a, b) => Date.parse(timestamp(essays[b])) - Date.parse(timestamp(essays[a])));
+}
+
 function rows(ids, dated = false) {
   const format = new Intl.DateTimeFormat('en-US', {
     month: 'short', ...(dated ? { day: 'numeric' } : { year: 'numeric' }), timeZone: 'America/Los_Angeles'
@@ -53,7 +58,7 @@ function pairing({ essays: ids, note }, i) {
 
 function readingList({ id, title, intro, continuation, essays, references }) {
   const note = continuation
-    ? `<br>${escape(continuation.text)} <a href="${escape(continuation.url)}">${escape(continuation.label)}</a>.`
+    ? ` ${escape(continuation.text)} <a href="${escape(continuation.url)}">${escape(continuation.label)}</a>.`
     : '';
   const extra = references
     ? `<h3>Readings and references</h3>
@@ -70,7 +75,7 @@ function readingList({ id, title, intro, continuation, essays, references }) {
 }
 
 function byYear() {
-  const ids = Object.keys(essays).sort((a,b) => essays[b].date.localeCompare(essays[a].date));
+  const ids = newestFirst(Object.keys(essays));
   const years = [...new Set(ids.map(id => essays[id].date.slice(0, 4)))];
   const buttons = years.map(year => `<button data-year="${year}" type="button">${year}</button>`);
   const lists = years.map(year => `<div id="${year}" data-list="${year}">
@@ -82,10 +87,11 @@ function byYear() {
 }
 
 export function writing() {
+  const byCollection = collections.map(list => readingList({ ...list, essays: newestFirst(list.essays) }));
   const modes = [
     ['year', 'By year', byYear()],
     ['question', 'By question', questions.map(readingList).join('\n')],
-    ['collection', 'By collection', collections.map(readingList).join('\n')]
+    ['collection', 'By collection', byCollection.join('\n')]
   ];
   const buttons = modes.map(([key,label]) => `<button type="button" data-view="${key}">${label}</button>`);
   const panels = modes.map(([key,label,body]) => `<div class="view" id="by-${key}" data-mode="${key}">
