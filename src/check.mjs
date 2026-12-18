@@ -48,7 +48,10 @@ for (const route of routes) {
   const scripts = [];
   if (route === '/writing') scripts.push('/writing.js');
   if (route.startsWith('/photography/')) scripts.push('/photography.js');
-  if (production) scripts.push(analytics);
+  if (production) {
+    scripts.push(analytics);
+    scripts.push('/_vercel/speed-insights/script.js');
+  }
   assert.deepEqual(matches(html, /(<script\b[^>]*>[\s\S]*?<\/script>)/gi),
     scripts.map(src => `<script defer src="${src}"></script>`), `Unexpected or missing script at ${route}`);
   if (route.startsWith('/writing/')) {
@@ -74,7 +77,7 @@ assert.equal(read('dist/robots.txt'), 'User-agent: *\nAllow: /\n' +
 for (const [route, { html }] of pages) {
   for (const href of matches(html, / (?:href|src)="([^"]+)"/g)) {
     assert(!/^(?:https?:\/\/(?:www\.)?behzod\.com)?\/(?:blog|oae|organizations-as-ecosystems|angel|now-ish)(?:[?#/]|$)/.test(href), `Legacy URL ${href} on ${route}`);
-    if (/^(?:https?:|mailto:)/.test(href) || href === analytics) continue; // Served by Vercel.
+    if (/^(?:https?:|mailto:)/.test(href) || href === analytics || href === '/_vercel/speed-insights/script.js') continue; // Served by Vercel.
     const [path, hash] = href.split('#');
     const target = pages.get(path || route);
     if (target) {
