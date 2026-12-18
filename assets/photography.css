@@ -1,8 +1,7 @@
 #photography, #story { max-width: none; overflow-wrap: anywhere }
-.photo-intro, .photo-note, #story > :is(.dateline, h1, aside),
+.photo-intro, #story > :is(.dateline, h1, aside),
 #story .prose > :not(.photo-row) { max-width: 680px; margin-inline: auto }
 .photo-intro p { margin-top: 24px }
-.photo-note { margin-top: clamp(56px, 8vw, 104px) }
 .stories {
   display: grid;
   grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
