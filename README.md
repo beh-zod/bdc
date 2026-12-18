@@ -1,13 +1,15 @@
 # bdc
 Behzod dot com
 
-A parallel build of [behzod.com](https://behzod.com). The site serves 44 essays and eight photo stories with 161 photographs locally.
+Source for [behzod.com](https://behzod.com). The site serves 44 essays and eight photo stories with 161 photographs locally.
 
 ## Preview
 
 Run `npm run build` with a recent version of Node.js. No third-party packages are required. Serve the output locally with `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Rebuild after editing the source and reload [the local site](http://127.0.0.1:8000).
 
-For Vercel, import the repository root using the Other preset. `vercel.json` provides the build command and output directory. Use the generated preview domain while the migration is in progress. The HTML requests no indexing. The repository and preview copy can still be read by anyone with access.
+Vercel builds the repository root using the Other preset and `vercel.json`. Set `INDEX_SITE=true` only for Production. Local and preview builds request no indexing and omit analytics. The production build advertises the sitemap and loads the Web Analytics script served by Vercel at `/_vercel/insights/script.js`. The 404 page and Vercel aliases stay out of search.
+
+Run `npm test` and `INDEX_SITE=true npm test` to check both configurations.
 
 ## Edit the site
 
@@ -47,6 +49,15 @@ Use each level under its parent. The build checks for skipped levels. Sizes belo
 - `/now-ish` redirects permanently to `/now`. The retired `/angel` URL returns the custom 404. The standalone `/maas` reading list links to the essay at `/writing/me-as-a-service`.
 - `/writing/feed.xml` contains the full archive. `/writing/organizations-as-ecosystems.xml` preserves the series feed. Both feeds and `/sitemap.xml` use the intended public origin `https://behzod.com`. The XML sitemap includes only canonical HTML pages. The preview uses noindex and leaves the sitemap out of robots.txt.
 
-## Before moving the domain
+## Link previews
 
-Review the public copy and image rights. Check redirects on the final host. Set `INDEX_SITE=true` for production only when ready to index and redeploy. Keep existing mail and verification records intact at cutover.
+Edit titles, descriptions, and preview image alt text in `src/build.mjs`. Home, Writing, Photography, and Now each have a 1200 × 630 card. Essays and galleries use their section’s artwork with their own titles and descriptions.
+
+The site serves the artwork and icons from `assets/` without rendering them at build time. To change them, edit `scripts/social.cjs`, then run the following from the repository root. It uses the site’s Geist fonts and the macOS Georgia Italic font. Set `GEORGIA_ITALIC` to a local font file if it lives elsewhere.
+
+```sh
+npm install --no-save --package-lock=false sharp@0.34.5 fontkit@2.0.4 wawoff2@2.0.1
+node scripts/social.cjs
+```
+
+Check the generated images and commit them with the script.

@@ -6,15 +6,43 @@ const origin = 'https://behzod.com';
 const preview = process.env.INDEX_SITE !== 'true';
 const fragment = id => readFileSync(`content/${id}.html`, 'utf8');
 const pages = [
-  ['home', 'Behzod Sirjani', 'I’m interested in the things we do for one another, the things we can only do together, and the things we wouldn’t want to delegate even if we could.'],
-  ['now', 'Now', 'What I’m working on and thinking about in Seattle, plus a few requests for introductions.'],
+  ['home', 'Behzod Sirjani — Researcher and Writer in Seattle', 'I’m a researcher, writer, and occasional instigator of gatherings. I live in Seattle, where I run Yet Another Studio and publish Yet Another Magazine.'],
+  ['now', 'What I’m up to now', 'What I’m working on, the questions I’m thinking about, and a few people I’d love to meet.'],
   ['maas', 'Me-As-A-Service', 'A few essays, annual reflections and interviews to read, listen to or watch before we talk about working for yourself.'],
-  ['writing', 'Writing', 'Pairs of essays and an archive of writing by Behzod Sirjani, organized by year, question, and collection.'],
-  ['photography', 'Photography', 'Portraits, concerts, friends, and places I’ve been with a camera.'],
+  ['writing', 'Writing', 'Essays on work, friendship, and play. Start with a pair I think you’ll enjoy together, or browse by question, collection, or year.'],
+  ['photography', 'Photography', 'A wedding in Bangalore, a studio in London, a drive from Austin to LA. Photographs and stories from time spent with good people.'],
   ['principles', 'Things I’m trying to live by', 'A few personal principles about friendship, work, time, and what we choose to do together.'],
   ['bio', 'Bio', 'A short biography of Behzod Sirjani, a Seattle-based researcher, writer, and advisor.'],
   ['404', 'Page not found', 'This page could not be found.']
 ];
+
+const cards = {
+  home: ['home.png', 'Hi, I’m Behzod. I’m long humanity.'],
+  writing: ['writing.png', 'I like introducing my friends to each other. I thought I’d try it with my essays.'],
+  photography: ['photography.jpg', 'Catherine Ko Chen in her studio, Max and Dhrithi at their wedding, and a cyclist riding through the trees.'],
+  now: ['now.png', 'Now in Seattle. What’s worth bringing people together for?']
+};
+
+function socialTags(id, title, description) {
+  const section = id === 'essay' ? 'writing' : id === 'story' ? 'photography' : id;
+  const [file, alt] = cards[section] ?? cards.home;
+  const image = `${origin}/share/${file}`;
+  const name = escape(title);
+  return `<meta property="og:site_name" content="Behzod Sirjani">
+  <meta property="og:title" content="${name}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:type" content="${id === 'essay' ? 'article' : 'website'}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:type" content="${file.endsWith('.jpg') ? 'image/jpeg' : 'image/png'}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escape(alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${name}">
+  <meta name="twitter:description" content="${escape(description)}">
+  <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${escape(alt)}">`;
+}
 
 function content(id) {
   if (id === 'home') return homepage(fragment(id));
@@ -28,7 +56,9 @@ function content(id) {
 function document(id, title, description, path, body, date) {
   const canonical = origin + path;
   const isEssay = id === 'essay';
-  const name = id === 'home' ? title : `${title} — Behzod Sirjani`;
+  const name = id === 'home' ? title
+    : id === 'writing' || id === 'photography' ? `${title} by Behzod Sirjani`
+    : `${title} — Behzod Sirjani`;
   const nav = (path, text, cls = '') => {
     const href = path === 'home' ? '/' : '/' + path;
     const parent = (isEssay && path === 'writing') || (id === 'story' && path === 'photography');
@@ -39,16 +69,17 @@ function document(id, title, description, path, body, date) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  ${preview || id === '404' ? '<meta name="robots" content="noindex,nofollow">' : ''}
+  <meta name="robots" content="${preview || id === '404' ? 'noindex,nofollow' : 'max-image-preview:large'}">
   ${id === '404' ? '' : `<link rel="canonical" href="${canonical}">
   <meta property="og:url" content="${canonical}">`}
   <link rel="alternate" type="application/rss+xml" title="Writing by Behzod Sirjani" href="/writing/feed.xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#111">
   <title>${escape(name)}</title>
   <meta name="description" content="${escape(description)}">
-  <meta property="og:title" content="${escape(name)}">
-  <meta property="og:description" content="${escape(description)}">
-  <meta property="og:type" content="${isEssay ? 'article' : 'website'}">
+  ${id === '404' ? '' : socialTags(id, name, description)}
   ${isEssay ? `<meta property="article:published_time" content="${date}">
   <meta name="author" content="Behzod Sirjani">` : ''}
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>

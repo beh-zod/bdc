@@ -12,6 +12,7 @@ const pages = new Map();
 const matches = (source, pattern) => [...source.matchAll(pattern)].map(m => m[1]);
 const production = process.env.INDEX_SITE === 'true';
 const analytics = '/_vercel/insights/script.js';
+const previews = [];
 
 for (const route of routes) {
   const path = route === '/404' ? 'dist/404.html' : 'dist' + (route === '/' ? '' : route) + '/index.html';
@@ -25,6 +26,25 @@ for (const route of routes) {
   const canonical = matches(html, /rel="canonical" href="([^"]+)"/g);
   assert.deepEqual(canonical, route === '/404' ? [] : ['https://behzod.com' + route], route);
   assert.equal(html.includes('noindex'), !production || route === '/404', route);
+  if (route !== '/404') {
+    const meta = key => {
+      const values = matches(html, new RegExp(`(?:property|name)="${key}" content="([^"]+)"`, 'g'));
+      assert.equal(values.length, 1, `Missing or duplicate ${key} on ${route}`);
+      return values[0];
+    };
+    assert.equal(meta('og:url'), canonical[0]);
+    assert.equal(meta('og:description'), meta('description'));
+    assert.equal(meta('twitter:card'), 'summary_large_image');
+    for (const key of ['title', 'description', 'image', 'image:alt']) {
+      assert.equal(meta('og:' + key), meta('twitter:' + key), route);
+    }
+    const image = meta('og:image');
+    assert.match(image, /^https:\/\/behzod\.com\/share\/[\w-]+\.(png|jpg)$/);
+    assert(existsSync('dist' + new URL(image).pathname), `Missing preview image for ${route}`);
+    if (['/', '/writing', '/photography', '/now'].includes(route)) {
+      previews.push({ title: meta('og:title'), description: meta('og:description'), image });
+    }
+  }
   const scripts = [];
   if (route === '/writing') scripts.push('/writing.js');
   if (route.startsWith('/photography/')) scripts.push('/photography.js');
@@ -46,6 +66,11 @@ for (const route of routes) {
   }
   pages.set(route, { ids, html });
 }
+for (const key of ['title', 'description', 'image']) {
+  assert.equal(new Set(previews.map(card => card[key])).size, 4, `Expected distinct preview ${key} values`);
+}
+assert.equal(read('dist/robots.txt'), 'User-agent: *\nAllow: /\n' +
+  (production ? 'Sitemap: https://behzod.com/sitemap.xml\n' : ''));
 for (const [route, { html }] of pages) {
   for (const href of matches(html, / (?:href|src)="([^"]+)"/g)) {
     assert(!/^(?:https?:\/\/(?:www\.)?behzod\.com)?\/(?:blog|oae|organizations-as-ecosystems|angel|now-ish)(?:[?#/]|$)/.test(href), `Legacy URL ${href} on ${route}`);
