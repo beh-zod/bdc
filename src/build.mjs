@@ -11,7 +11,7 @@ const pages = [
   ['maas', 'Me-As-A-Service', 'A few essays, annual reflections and interviews to read, listen to or watch before we talk about working for yourself.'],
   ['writing', 'Writing', 'Essays on work, friendship, and play. Start with a pair I think you’ll enjoy together, or browse by question, collection, or year.'],
   ['photography', 'Photography', 'A wedding in Bangalore, a studio in London, a drive from Austin to LA. Photographs and stories from time spent with good people.'],
-  ['principles', 'Things I’m trying to live by', 'A few personal principles about friendship, work, time, and what we choose to do together.'],
+  ['principles', 'Ideas I’m trying to live by', 'A few personal principles about friendship, work, time, and what we choose to do together.'],
   ['bio', 'Bio', 'A short biography of Behzod Sirjani, a Seattle-based researcher, writer, and advisor.'],
   ['404', 'Page not found', 'This page could not be found.']
 ];
