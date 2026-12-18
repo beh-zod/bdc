@@ -100,6 +100,11 @@
       "id": "organizations-as-ecosystems",
       "title": "Organizations as Ecosystems",
       "intro": "Five essays on how organizations notice things, learn, and change. I’d read these in order.",
+      "continuation": {
+        "text": "This line of inquiry continues in",
+        "label": "Yet Another Magazine",
+        "url": "https://yetanothermagazine.substack.com/"
+      },
       "essays": [
         "welcome",
         "layers",

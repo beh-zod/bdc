@@ -51,7 +51,10 @@ function pairing({ essays: ids, note }, i) {
   </div>`;
 }
 
-function readingList({ id, title, intro, essays, references }) {
+function readingList({ id, title, intro, continuation, essays, references }) {
+  const note = continuation
+    ? `<br>${escape(continuation.text)} <a href="${escape(continuation.url)}">${escape(continuation.label)}</a>.`
+    : '';
   const extra = references
     ? `<h3>Readings and references</h3>
        ${readFileSync('content/' + references + '.html', 'utf8')}`
@@ -59,7 +62,7 @@ function readingList({ id, title, intro, essays, references }) {
   return `<details id="${id}">
     <summary><span>${escape(title)}</span><span class="count">${essays.length}</span></summary>
     <div class="inside">
-      <p class="caption">${escape(intro)}</p>
+      <p class="caption">${escape(intro)}${note}</p>
       ${rows(essays)}
       ${extra}
     </div>
