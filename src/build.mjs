@@ -46,14 +46,14 @@ function document(id, title, description) {
   <a class="skip" href="#${id}">Skip to content</a>
   <div class="site">
     <header>
-      ${nav('home', 'Behzod Sirjani', 'name')}
+      ${nav('home', 'Behzod', 'name')}
       <nav aria-label="Main">${nav('now','Now')}${nav('writing','Writing')}${nav('photography','Photography')}</nav>
     </header>
     <main class="page" id="${id}" tabindex="-1">
       ${content(id)}
     </main>
     <footer>
-      <a href="mailto:b@behzod.com">b@behzod.com</a>
+      <a href="mailto:b@behzod.com">cold emails welcome</a>
       <nav aria-label="More about Behzod">${nav('principles','Principles')}${nav('bio','Bio')}</nav>
     </footer>
   </div>
