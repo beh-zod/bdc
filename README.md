@@ -15,7 +15,7 @@ For Vercel, import the repository root using the Other preset. `vercel.json` pro
 - `content/questions.json` pairs each homepage question with its projects, introduction, and ordered reading list. The ID is also the fragment on `/writing`.
 - `content/essays.json` holds essay dates, titles, and URLs. Each short key identifies one essay. Use that key to add it to a collection in `content/writing.json`. The year index is automatic.
 - `content/writing.json` also contains the four homepage picks and five essay pairings.
-- `assets/site.css` sets the typography, colors, and responsive layout. Maison Neue is used when installed, with system fallbacks. No commercial font files are bundled.
+- `assets/site.css` sets the typography, colors, and responsive layout. The type scale follows [Yet Another Studio](https://yetanother.studio/). Geist and Geist Mono are served locally under the [SIL Open Font License](assets/fonts/LICENSE.txt). Georgia provides italic emphasis.
 - `src/build.mjs` renders the shared layout. `src/writing.mjs` renders the lists. `src/check.mjs` checks all local page links, IDs, assets, and archive membership as part of the build.
 
 ## Before moving the domain

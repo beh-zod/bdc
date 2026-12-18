@@ -38,6 +38,7 @@ function document(id, title, description) {
   <meta property="og:title" content="${name}">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
   ${id === 'writing' ? '<script defer src="/writing.js"></script>' : ''}
 </head>

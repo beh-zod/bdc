@@ -30,6 +30,12 @@ for (const [route, { html }] of pages) {
     }
   }
 }
+const fonts = matches(read('dist/site.css'), /url\(['"]?(\/fonts\/[^'")]+\.woff2)/g);
+for (const file of fonts) {
+  const bytes = readFileSync('dist' + file);
+  assert.equal(bytes.toString('ascii', 0, 4), 'wOF2', 'Invalid WOFF2 file ' + file);
+}
+
 const urls = Object.values(essays).map(e => e.url);
 assert.equal(new Set(urls).size, urls.length, 'Duplicate essay URL');
 const collected = new Set(collections.flatMap(c => c.essays));
