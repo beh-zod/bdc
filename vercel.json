@@ -5,6 +5,26 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/now-ish", "destination": "/now", "permanent": false },
-    { "source": "/blog", "destination": "/writing", "permanent": false }
+    {
+      "source": "/blog",
+      "has": [{ "type": "query", "key": "format", "value": "rss" }],
+      "destination": "/writing/feed.xml", "permanent": true
+    },
+    {
+      "source": "/organizations-as-ecosystems",
+      "has": [{ "type": "query", "key": "format", "value": "rss" }],
+      "destination": "/writing/organizations-as-ecosystems.xml", "permanent": true
+    },
+    { "source": "/blog", "destination": "/writing", "permanent": true },
+    { "source": "/blog/category/consulting", "destination": "/writing#consulting", "permanent": true },
+    { "source": "/blog/category/Consulting", "destination": "/writing#consulting", "permanent": true },
+    { "source": "/blog/category/cycling", "destination": "/writing/after-school-bike-rides", "permanent": true },
+    { "source": "/blog/tag/MAEKAN", "destination": "/writing#maekan", "permanent": true },
+    { "source": "/blog/lkc9j9zak9zos0kb1iw66b415x872s", "destination": "/writing/what-does-digital-patina-look-like", "permanent": true },
+    { "source": "/blog/fragmented-photos-and-forced-viewing-1", "destination": "/writing/fragmented-photos-and-forced-viewing", "permanent": true },
+    { "source": "/blog/:slug", "destination": "/writing/:slug", "permanent": true },
+    { "source": "/oae", "destination": "/writing#organizations-as-ecosystems", "permanent": true },
+    { "source": "/organizations-as-ecosystems", "destination": "/writing#organizations-as-ecosystems", "permanent": true },
+    { "source": "/organizations-as-ecosystems/:slug", "destination": "/writing/:slug", "permanent": true }
   ]
 }

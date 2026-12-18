@@ -1,6 +1,8 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { homepage, writing } from './writing.mjs';
+import { article, collections, essays, escape, homepage, timestamp, writing } from './writing.mjs';
 
+const origin = 'https://behzod.com';
+const preview = process.env.INDEX_SITE !== 'true';
 const fragment = id => readFileSync(`content/${id}.html`, 'utf8');
 const pages = [
   ['home', 'Behzod Sirjani', 'I’m interested in the things we do for one another, the things we can only do together, and the things we wouldn’t want to delegate even if we could.'],
@@ -20,24 +22,31 @@ function content(id) {
   return fragment(id);
 }
 
-function document(id, title, description) {
+function document(id, title, description, path, body, date) {
+  const canonical = origin + path;
+  const isEssay = id === 'essay';
   const name = id === 'home' ? title : `${title} — Behzod Sirjani`;
   const nav = (path, text, cls = '') => {
     const href = path === 'home' ? '/' : '/' + path;
-    return `<a href="${href}"${id === path ? ' aria-current="page"' : ''}${cls ? ' class="' + cls + '"' : ''}>${text}</a>`;
+    return `<a href="${href}"${id === path ? ' aria-current="page"' : isEssay && path === 'writing' ? ' aria-current="true"' : ''}${cls ? ' class="' + cls + '"' : ''}>${text}</a>`;
   };
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
+  ${preview || id === '404' ? '<meta name="robots" content="noindex,nofollow">' : ''}
+  ${id === '404' ? '' : `<link rel="canonical" href="${canonical}">
+  <meta property="og:url" content="${canonical}">`}
+  <link rel="alternate" type="application/rss+xml" title="Writing by Behzod Sirjani" href="/writing/feed.xml">
   <meta name="theme-color" content="#111">
-  <title>${name}</title>
-  <meta name="description" content="${description}">
-  <meta property="og:title" content="${name}">
-  <meta property="og:description" content="${description}">
-  <meta property="og:type" content="website">
+  <title>${escape(name)}</title>
+  <meta name="description" content="${escape(description)}">
+  <meta property="og:title" content="${escape(name)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:type" content="${isEssay ? 'article' : 'website'}">
+  ${isEssay ? `<meta property="article:published_time" content="${date}">
+  <meta name="author" content="Behzod Sirjani">` : ''}
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
   ${id === 'writing' ? '<script defer src="/writing.js"></script>' : ''}
@@ -50,7 +59,7 @@ function document(id, title, description) {
       <nav aria-label="Main">${nav('now','Now')}${nav('writing','Writing')}${nav('photography','Photography')}</nav>
     </header>
     <main class="page" id="${id}" tabindex="-1">
-      ${content(id)}
+      ${body}
     </main>
     <footer>
       <a href="mailto:b@behzod.com">cold emails welcome</a>
@@ -62,10 +71,71 @@ function document(id, title, description) {
 `;
 }
 
+const paths = [];
+function publish(path, html) {
+  if (path === '/404') return writeFileSync('dist/404.html', html);
+  if (paths.includes(path)) throw new Error('Duplicate URL ' + path);
+  paths.push(path);
+  const dir = path === '/' ? 'dist' : 'dist' + path;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(dir + '/index.html', html);
+}
+
 cpSync('assets', 'dist', { recursive: true });
 for (const [id, title, description] of pages) {
-  const dir = ['home','404'].includes(id) ? 'dist' : `dist/${id}`;
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(`${dir}/${id === '404' ? '404' : 'index'}.html`, document(id, title, description));
+  const path = id === 'home' ? '/' : '/' + id;
+  publish(path, document(id, title, description, path, content(id)));
 }
-console.log('Built six pages and a 404 in dist/');
+
+const bodies = new Map();
+for (const [id, essay] of Object.entries(essays)) {
+  const { slug, url, title, description, date } = essay;
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error('Invalid slug ' + slug);
+  const body = fragment('writing/' + slug);
+  bodies.set(id, body);
+  publish(url, document('essay', title, description, url, article(id, body), date));
+}
+
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}
+</urlset>
+`);
+writeFileSync('dist/robots.txt', preview
+  ? 'User-agent: *\nAllow: /\n' // Let crawlers read each page’s noindex directive.
+  : `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+
+function feed(file, title, href, ids) {
+  const items = [...ids].sort((a, b) => Date.parse(timestamp(essays[b])) - Date.parse(timestamp(essays[a])));
+  const entries = items.map(id => {
+    const e = essays[id];
+    const body = bodies.get(id)
+      .replace(/ (src|href)="\//g, ` $1="${origin}/`)
+      .replace(/ (srcset|sizes)="[^"]*"/g, '');
+    return `  <item>
+    <title>${escape(e.title)}</title>
+    <dc:creator>Behzod Sirjani</dc:creator>
+    <link>${origin}${e.url}</link>
+    <guid isPermaLink="false">${escape(e.guid || origin + e.url)}</guid>
+    <pubDate>${new Date(timestamp(e)).toUTCString()}</pubDate>
+    <description>${escape(e.description)}</description>
+    <content:encoded>${escape(body)}</content:encoded>
+  </item>`;
+  });
+  writeFileSync('dist' + file, `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>${escape(title)} — Behzod Sirjani</title>
+  <link>${origin}${href}</link>
+  <description>${escape(title)} by Behzod Sirjani</description>
+  <atom:link href="${origin}${file}" rel="self" type="application/rss+xml"/>
+${entries.join('\n')}
+</channel>
+</rss>
+`);
+}
+
+feed('/writing/feed.xml', 'Writing', '/writing', Object.keys(essays));
+const series = collections.find(c => c.id === 'organizations-as-ecosystems');
+feed('/writing/organizations-as-ecosystems.xml', series.title, '/writing#' + series.id, series.essays);
+console.log(`Built ${paths.length} pages, a 404, the sitemap and two feeds in dist/`);

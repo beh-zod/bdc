@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 
 const read = name => JSON.parse(readFileSync(`content/${name}.json`, 'utf8'));
-const essays = read('essays');
+export const essays = read('essays');
+for (const essay of Object.values(essays)) essay.url = '/writing/' + essay.slug;
 const questions = read('questions');
-const { pairings, collections, selected } = read('writing');
+export const { pairings, collections, selected } = read('writing');
 
-const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+export const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 function row(id, label) {
@@ -15,11 +16,14 @@ function row(id, label) {
   </a></li>`;
 }
 
+// A new essay may use just the local calendar date. Keep original timestamps for RSS.
+export const timestamp = ({ date }) => date.length === 10 ? date + 'T12:00:00Z' : date;
+
 function rows(ids, dated = false) {
   const format = new Intl.DateTimeFormat('en-US', {
-    month: 'short', ...(dated ? { day: 'numeric' } : { year: 'numeric' }), timeZone: 'UTC'
+    month: 'short', ...(dated ? { day: 'numeric' } : { year: 'numeric' }), timeZone: 'America/Los_Angeles'
   });
-  return `<ul class="rows">${ids.map(id => row(id, format.format(new Date(essays[id].date)))).join('\n')}</ul>`;
+  return `<ul class="rows">${ids.map(id => row(id, format.format(new Date(timestamp(essays[id]))))).join('\n')}</ul>`;
 }
 
 export function homepage(template) {
@@ -49,7 +53,8 @@ function pairing({ essays: ids, note }, i) {
 
 function readingList({ id, title, intro, essays, references }) {
   const extra = references
-    ? `<p class="more"><a href="${escape(references)}">Readings and references ↗</a></p>`
+    ? `<h3>Readings and references</h3>
+       ${readFileSync('content/' + references + '.html', 'utf8')}`
     : '';
   return `<details id="${id}">
     <summary><span>${escape(title)}</span><span class="count">${essays.length}</span></summary>
@@ -65,10 +70,11 @@ function byYear() {
   const ids = Object.keys(essays).sort((a,b) => essays[b].date.localeCompare(essays[a].date));
   const years = [...new Set(ids.map(id => essays[id].date.slice(0, 4)))];
   const buttons = years.map(year => `<button data-year="${year}" type="button">${year}</button>`);
-  const lists = years.map(year => `<div data-list="${year}">
+  const lists = years.map(year => `<div id="${year}" data-list="${year}">
     <h3>${year}</h3>${rows(ids.filter(id => essays[id].date.startsWith(year)), true)}
   </div>`);
-  return `<div class="years" role="group" aria-label="Choose a year">${buttons.join('')}</div>
+  return `<div class="years" role="group" aria-label="Choose a year">
+    <button data-year="all" type="button">All</button>${buttons.join('')}</div>
     ${lists.join('\n')}`;
 }
 
@@ -79,7 +85,7 @@ export function writing() {
     ['collection', 'By collection', collections.map(readingList).join('\n')]
   ];
   const buttons = modes.map(([key,label]) => `<button type="button" data-view="${key}">${label}</button>`);
-  const panels = modes.map(([key,label,body]) => `<div class="view" data-mode="${key}">
+  const panels = modes.map(([key,label,body]) => `<div class="view" id="by-${key}" data-mode="${key}">
     <h3>${label}</h3>${body}
   </div>`);
 
@@ -89,7 +95,7 @@ export function writing() {
     ${pairings.map(pairing).join('\n')}
   </div>
   <button class="shuffle" type="button" hidden>Another pairing <span aria-hidden="true">↻</span></button>
-  <section class="block archive">
+  <section class="block archive" id="archive">
     <div class="sectionTop">
       <h2>All writing</h2>
       <div class="modes" role="group" aria-label="Browse all writing">${buttons.join('')}</div>
@@ -98,5 +104,36 @@ export function writing() {
   </section>
   <section class="block">
     <p>I also publish <a href="https://yetanothermagazine.substack.com/">Yet Another Magazine</a>, where I write about how work is changing.</p>
+    <p class="more"><a href="/writing/feed.xml">Subscribe to these essays via RSS</a></p>
   </section>`;
+}
+
+const fullDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'America/Los_Angeles' });
+
+export function article(id, body) {
+  const essay = essays[id];
+  const collection = collections.find(list => list.essays.includes(id));
+  const pair = pairings.find(list => list.essays.includes(id));
+  const position = collection.essays.indexOf(id);
+  const related = pair ? pair.essays.find(key => key !== id)
+    : collection.essays[position + 1] ?? collection.essays[position - 1];
+  const label = pair ? 'Read alongside' : 'More from';
+  const source = pair ? '' : ` <a href="/writing#${collection.id}">${escape(collection.title)}</a>`;
+  const further = related ? `<aside class="block related">
+    <p class="place">${label}${source}</p>
+    <h2><a href="${essays[related].url}">${escape(essays[related].title)} <span aria-hidden="true">→</span></a></h2>
+    ${pair ? `<p>${escape(pair.note)}</p>` : ''}
+  </aside>` : '';
+  return `<article>
+    <div class="dateline">
+      <a href="/writing#archive">← All writing</a>
+      <time datetime="${essay.date}">${fullDate.format(new Date(timestamp(essay)))}</time>
+    </div>
+    <h1>${escape(essay.title)}</h1>
+    <div class="prose">
+${body}
+    </div>
+  </article>
+  ${further}
+  ${pair ? `<p class="more"><a href="/writing#${collection.id}">${escape(collection.title)} →</a></p>` : ''}`;
 }

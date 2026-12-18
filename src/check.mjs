@@ -1,11 +1,12 @@
 // Fail the preview build on a broken local link, invalid archive, or missing asset.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+
+import { essays, collections } from './writing.mjs';
 
 const read = path => readFileSync(path, 'utf8');
-const essays = JSON.parse(read('content/essays.json'));
-const { collections } = JSON.parse(read('content/writing.json'));
-const routes = ['/', '/now', '/writing', '/photography', '/principles', '/bio', '/404'];
+const urls = Object.values(essays).map(e => e.url);
+const routes = ['/', '/now', '/writing', '/photography', '/principles', '/bio', '/404', ...urls];
 const pages = new Map();
 const matches = (source, pattern) => [...source.matchAll(pattern)].map(m => m[1]);
 
@@ -16,11 +17,22 @@ for (const route of routes) {
   assert.equal(new Set(ids).size, ids.length, `Duplicate id at ${route}`);
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, `Missing or duplicate title at ${route}`);
   assert(!html.includes('{{'), `Unresolved template at ${route}`);
+  const canonical = matches(html, /rel="canonical" href="([^"]+)"/g);
+  assert.deepEqual(canonical, route === '/404' ? [] : ['https://behzod.com' + route], route);
+  assert.equal(html.includes('noindex'), process.env.INDEX_SITE !== 'true' || route === '/404', route);
+  if (route.startsWith('/writing/')) {
+    assert(html.includes('<article>') && html.includes('<time datetime='));
+    assert(!/squarespace-cdn|<script|sqs-block/i.test(html), route);
+    for (const srcset of matches(html, / srcset="([^"]+)"/g)) {
+      for (const src of srcset.split(', ')) assert(existsSync('dist' + src.split(' ')[0]), src);
+    }
+  }
   pages.set(route, { ids, html });
 }
 for (const [route, { html }] of pages) {
   for (const href of matches(html, / (?:href|src)="([^"]+)"/g)) {
-    if (/^(?:https:|mailto:)/.test(href)) continue;
+    assert(!/^(?:https?:\/\/(?:www\.)?behzod\.com)?\/(?:blog|oae|organizations-as-ecosystems)(?:[?#/]|$)/.test(href), `Legacy URL ${href} on ${route}`);
+    if (/^(?:https?:|mailto:)/.test(href)) continue;
     const [path, hash] = href.split('#');
     const target = pages.get(path || route);
     if (target) {
@@ -36,11 +48,29 @@ for (const file of fonts) {
   assert.equal(bytes.toString('ascii', 0, 4), 'wOF2', 'Invalid WOFF2 file ' + file);
 }
 
-const urls = Object.values(essays).map(e => e.url);
 assert.equal(new Set(urls).size, urls.length, 'Duplicate essay URL');
 const collected = new Set(collections.flatMap(c => c.essays));
 assert.deepEqual(collected, new Set(Object.keys(essays)), 'Every essay should have a collection');
 const archive = pages.get('/writing').html.split('data-mode="year"')[1].split('data-mode="question"')[0];
 assert.deepEqual(matches(archive, /class="row" href="([^"]+)"/g).sort(), urls.sort());
 assert(!pages.get('/').html.match(/<(?:img|script)\b/), 'Keep the homepage text only');
-console.log(`Checked ${pages.size} pages, all internal links, and ${urls.length} essays.`);
+const files = readdirSync('content/writing').filter(file => file.endsWith('.html'));
+assert.deepEqual(files.sort(), Object.values(essays).map(e => e.slug + '.html').sort());
+const sitemap = matches(read('dist/sitemap.xml'), /<loc>([^<]+)<\/loc>/g);
+assert.deepEqual(sitemap.sort(), routes.filter(p => p !== '/404').map(p => 'https://behzod.com' + p).sort());
+const series = collections.find(c => c.id === 'organizations-as-ecosystems');
+for (const [file, expected] of [['feed', urls], [series.id, series.essays.map(k => essays[k].url)]]) {
+  const xml = read('dist/writing/' + file + '.xml');
+  const links = matches(xml, /<link>https:\/\/behzod\.com(\/writing\/[^<]+)<\/link>/g);
+  assert.deepEqual(links.sort(), [...expected].sort());
+  assert.equal(new Set(matches(xml, /<guid isPermaLink="false">([^<]+)<\/guid>/g)).size, links.length);
+  assert(!xml.includes('Invalid Date'));
+}
+const { redirects } = JSON.parse(read('vercel.json'));
+for (const { source, destination } of redirects) {
+  if (source.includes(':slug')) continue;
+  const [path, hash] = destination.split('#');
+  assert(pages.has(path) || existsSync('dist' + path), source);
+  if (hash) assert(pages.get(path).ids.includes(hash), source);
+}
+console.log(`Checked ${pages.size} pages, all internal links, ${urls.length} essays, sitemap and RSS feeds.`);

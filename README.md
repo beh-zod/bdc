@@ -1,7 +1,7 @@
 # bdc
 Behzod dot com
 
-A parallel build of [behzod.com](https://behzod.com). Six static pages, a custom 404, and a small script that enhances the Writing archive. The index links to the original essays and galleries while those are still on Squarespace.
+A parallel build of [behzod.com](https://behzod.com). Six static pages, a writing archive with 44 locally hosted essays, a custom 404, and a small script that enhances the archive. The galleries still link out to the original site.
 
 ## Preview
 
@@ -13,12 +13,26 @@ For Vercel, import the repository root using the Other preset. `vercel.json` pro
 
 - `content/*.html` holds the page copy. Home has two slots filled at build time.
 - `content/questions.json` pairs each homepage question with its projects, introduction, and ordered reading list. The ID is also the fragment on `/writing`.
-- `content/essays.json` holds essay dates, titles, and URLs. Each short key identifies one essay. Use that key to add it to a collection in `content/writing.json`. The year index is automatic.
+- `content/essays.json` holds titles, permanent slugs, dates, descriptions and old RSS identifiers. Each short key identifies one essay. The essay bodies live in `content/writing/` and images in `assets/writing/`.
 - `content/writing.json` also contains the four homepage picks and five essay pairings.
 - `assets/site.css` sets the typography, colors, and responsive layout. The four sizes for page titles, section headings, body copy, and labels are 48/28/18/13px on desktop and 36/24/17/13px on mobile at default browser settings. Subheadings use body size with a heavier weight.
 - The typefaces match [Yet Another Studio](https://yetanother.studio/). Geist and Geist Mono are served locally under the [SIL Open Font License](assets/fonts/LICENSE.txt). Georgia provides italic emphasis.
 - `src/build.mjs` renders the shared layout. `src/writing.mjs` renders the lists. `src/check.mjs` checks all local page links, IDs, assets, and archive membership as part of the build.
 
+## Publish an essay
+
+1. Put the body in `content/writing/my-essay.html` as an HTML fragment. Start with a paragraph and use h2 for sections. The template provides the page title, date and reading links. Use local paths for figures and internal links.
+2. Add a short key in `content/essays.json` with `title`, `slug` (here `my-essay`), `date` (YYYY-MM-DD in Seattle) and `description`. New posts use their canonical URL as the feed ID. Keep the original GUID and timestamp on imported posts.
+3. Add the key to at least one collection in `content/writing.json`. You can also feature it in a pairing, a question or the homepage picks. The order of a collection determines the next reading suggestion when there is no explicit pairing.
+4. Run `npm test`. The year index, RSS, sitemap and reading pages are generated together.
+
+## Routes
+
+- `/writing` lists every essay. Browsing choices are shareable fragments such as `/writing#2024`, `/writing#read-friendship` and `/writing#organizations-as-ecosystems`. The last one includes the five original essays and six references.
+- Each essay has one URL at `/writing/my-essay`. Keep the slug stable when editing a title or moving it between collections. If you rename a slug, add a permanent redirect for the previous URL and update any matching legacy redirects.
+- `vercel.json` sends old post links, categories, tags and the two feeds to their new destinations. Keep the feed conditions and the exceptions for renamed slugs above the general rules. The old `/maas` resource page is separate from the essay.
+- `/writing/feed.xml` contains the full archive. `/writing/organizations-as-ecosystems.xml` preserves the series feed. Both feeds and `/sitemap.xml` use the intended public origin `https://behzod.com`. The XML sitemap includes only canonical HTML pages. The preview uses noindex and leaves the sitemap out of robots.txt.
+
 ## Before moving the domain
 
-Migrate the essay bodies, feeds, galleries, and remaining standalone pages. Replace legacy article and gallery links with the new paths. Check inbound URLs and redirects against the old sitemap, then remove the preview robots directive when ready to index. Review the public copy and image rights. Keep existing mail and verification records intact at cutover.
+Migrate the galleries and remaining standalone pages, including `/angel` and `/maas`. Review the public copy and image rights. Check redirects on the final host. Set `INDEX_SITE=true` for production only when ready to index and redeploy. Keep existing mail and verification records intact at cutover.

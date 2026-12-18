@@ -1,222 +1,310 @@
 {
   "music": {
     "title": "You Make Music",
-    "date": "2026-07-23",
-    "url": "https://behzod.com/blog/you-make-music"
+    "slug": "you-make-music",
+    "date": "2026-07-23T08:21:54-07:00",
+    "description": "A metaphor for consultants, advisors, and other forms of being me-as-a-service.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6a623192e52c423c8b519bfd"
   },
   "start": {
     "title": "Start Doing the Work",
-    "date": "2026-06-23",
-    "url": "https://behzod.com/blog/start-doing-the-work"
+    "slug": "start-doing-the-work",
+    "date": "2026-06-23T17:52:20-07:00",
+    "description": "The best way to win consulting clients isn’t a pitch — it's when you start doing the work first and discover the engagement’s shape together.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6a3b2a445a97705817ac7905"
   },
   "meeting": {
     "title": "Meetings are products",
-    "date": "2026-03-09",
-    "url": "https://behzod.com/blog/meetings-are-products"
+    "slug": "meetings-are-products",
+    "date": "2026-03-09T22:09:51-07:00",
+    "description": "We don't think about meetings as something that needs to be designed at all. That's the real problem.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:69afa2102a96826445609651"
   },
   "romantic": {
     "title": "Be Romantic",
-    "date": "2026-02-23",
-    "url": "https://behzod.com/blog/be-romantic"
+    "slug": "be-romantic",
+    "date": "2026-02-23T09:28:46-08:00",
+    "description": "Why the most important work comes from people who care about things nobody asked them to care about.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:699c8dfc80292856267d1bfa"
   },
   "clean": {
     "title": "Everyone Can Clean",
-    "date": "2026-02-19",
-    "url": "https://behzod.com/blog/everyone-can-clean"
+    "slug": "everyone-can-clean",
+    "date": "2026-02-19T13:12:55-08:00",
+    "description": "What companies ignore when every team builds software.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:69977c29cf04d81ee0541bde"
   },
   "eleven": {
     "title": "11 Months at the Triangle Factory",
-    "date": "2026-02-17",
-    "url": "https://behzod.com/blog/11-months-at-the-triangle-factory"
+    "slug": "11-months-at-the-triangle-factory",
+    "date": "2026-02-17T09:30:38-08:00",
+    "description": "Over the last eleven months at Vercel, I've been playing three overlapping roles: Chief of Staff, leading ShipOps, and Forward-Deployed Executive. This is what I've learned about why care, not process, is the real operating system.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6994a3c885d6ff6deb3c5cc1"
   },
   "code": {
     "title": "Claude Code won’t fix you",
-    "date": "2026-01-19",
-    "url": "https://behzod.com/blog/claude-code-wont-fix-you"
+    "slug": "claude-code-wont-fix-you",
+    "date": "2026-01-19T12:04:18-08:00",
+    "description": "If you believe that good outputs require good inputs, remember that you're the primary input.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:696e8e111e8f2a40fd8464b5"
   },
   "play": {
     "title": "A Portfolio of Play",
-    "date": "2026-01-15",
-    "url": "https://behzod.com/blog/a-portfolio-of-play"
+    "slug": "a-portfolio-of-play",
+    "date": "2026-01-15T12:52:16-08:00",
+    "description": "I still don't know what I want to be when I grow up. But that’s the wrong question to ask.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:69695248eca63921a13645fd"
   },
   "thirty": {
     "title": "30 Days at the Triangle Factory",
-    "date": "2025-05-03",
-    "url": "https://behzod.com/blog/30-days-at-the-triangle-factory"
+    "slug": "30-days-at-the-triangle-factory",
+    "date": "2025-05-05T08:41:19-07:00",
+    "description": "A brief reflection on my first month-ish at Vercel as Chief of Staff for Product & Engineering.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6818daa00767351b6b6c0e95"
   },
   "review4": {
     "title": "Yet Another Year in Review – Year 04.5",
-    "date": "2025-01-03",
-    "url": "https://behzod.com/blog/yet-another-year-in-review-year-045"
+    "slug": "yet-another-year-in-review-year-045",
+    "date": "2025-01-03T12:31:12-08:00",
+    "description": "I’ve now been working for myself longer than I’ve had any other job. May 2024 marked 4 years and it felt a bit surreal, not because I didn’t think that I would get here, but because being here has felt so gratifying.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6778484c0e2f553e41227373"
   },
   "care": {
     "title": "Being Hired to Care",
-    "date": "2024-08-13",
-    "url": "https://behzod.com/blog/being-hired-to-care"
+    "slug": "being-hired-to-care",
+    "date": "2024-08-13T13:26:18-07:00",
+    "description": "What work looks like when you’re invited into the mess.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:66bbbfaf44958b120194bd31"
   },
   "service": {
     "title": "Me-As-A-Service",
-    "date": "2024-03-20",
-    "url": "https://behzod.com/blog/me-as-a-service"
+    "slug": "me-as-a-service",
+    "date": "2024-03-20T15:02:04-07:00",
+    "description": "A riff on what it’s been like to be a solo studio / service business over the last four years.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:65fb5b877335cb3416784f45"
   },
   "friends": {
     "title": "Introduce Your Friends",
-    "date": "2024-02-22",
-    "url": "https://behzod.com/blog/introduce-your-friends"
+    "slug": "introduce-your-friends",
+    "date": "2024-02-22T15:29:12-08:00",
+    "description": "For those of us in good orbits, perhaps the most valuable thing we can do is alter gravity in such a way that creates more collisions.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:65d7d89a619487171a5e1959"
   },
   "review3": {
     "title": "Yet Another Year in Review – Year 03.5",
-    "date": "2023-11-28",
-    "url": "https://behzod.com/blog/yet-another-year-in-review-year-035"
+    "slug": "yet-another-year-in-review-year-035",
+    "date": "2023-11-28T09:39:01-08:00",
+    "description": "My annual-ish personal review for professional activities. It’s something I write for myself, to be shared.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:656625b539a78d7e6dc7b9e0"
   },
   "rates": {
     "title": "Exchange Rates",
-    "date": "2023-06-17",
-    "url": "https://behzod.com/blog/exchange-rates"
+    "slug": "exchange-rates",
+    "date": "2023-06-17T13:13:40-07:00",
+    "description": "Effective prioritization requires establishing exchange rates between the different currencies within an organization.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:648e13ce18295a49b7607461"
   },
   "sleep": {
     "title": "Is X like sleeping?",
-    "date": "2023-05-03",
-    "url": "https://behzod.com/blog/is-x-like-sleeping"
+    "slug": "is-x-like-sleeping",
+    "date": "2023-05-03T11:35:28-07:00",
+    "description": "A few lines about Jonny Miller's reflection on sleep and Jerry Colonna's famous question.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6452a970986dc66cb35a938d"
   },
   "maps": {
     "title": "Swiping on Maps and Dating Territories",
-    "date": "2023-04-11",
-    "url": "https://behzod.com/blog/swiping-on-maps"
+    "slug": "swiping-on-maps",
+    "date": "2023-04-11T12:18:00-07:00",
+    "description": "Reflections on online dating apps.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6452b32db0dde8636c3c71b8"
   },
   "photo": {
     "title": "Computational Photography",
-    "date": "2023-02-05",
-    "url": "https://behzod.com/blog/computational-photography"
+    "slug": "computational-photography",
+    "date": "2023-02-05T10:42:28-08:00",
+    "description": "Brief thoughts on computational photography and the Spectre app.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:63dff8943204f325931eea29"
   },
   "founders": {
     "title": "Researchers as Founders",
-    "date": "2023-01-22",
-    "url": "https://behzod.com/blog/researchers-as-founders"
+    "slug": "researchers-as-founders",
+    "date": "2023-01-22T16:26:07-08:00",
+    "description": "My response to Harri Thomas’ question “why aren’t more researchers founders?”",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:63cdd2a36bfcdb00d09c8982"
   },
   "clay": {
     "title": "Clay",
-    "date": "2022-10-25",
-    "url": "https://behzod.com/blog/clay"
+    "slug": "clay",
+    "date": "2022-10-25T00:16:02-07:00",
+    "description": "Clay is one of my favorite products and one of the most important apps on my phone.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:635787c2f65b3c4a0b04dd14"
   },
   "review2": {
     "title": "Yet Another Year in Review – Year 02",
-    "date": "2022-07-07",
-    "url": "https://behzod.com/blog/yet-another-year-in-review-year-02"
+    "slug": "yet-another-year-in-review-year-02",
+    "date": "2022-07-07T22:14:34-07:00",
+    "description": "Musings on my second year of being independent.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:62c7bca09526a33f3823c738"
   },
   "appreciation": {
     "title": "Appreciation Maximization",
-    "date": "2022-06-23",
-    "url": "https://behzod.com/blog/appreciation-maximization"
+    "slug": "appreciation-maximization",
+    "date": "2022-06-23T06:52:22-07:00",
+    "description": "I am firmly in the camp of giving people their flowers while they can still smell them. Having lost too many friends at this point in my life, I’m confident that not doing so is one of the things I would truly regret.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:62b47016c28f2437b6217e73"
   },
   "garden": {
     "title": "The Importance of Cultural Gardening",
-    "date": "2021-12-10",
-    "url": "https://behzod.com/organizations-as-ecosystems/the-importance-of-cultural-gardening"
+    "slug": "the-importance-of-cultural-gardening",
+    "date": "2021-12-10T13:12:03-08:00",
+    "description": "A short essay on what middle-status conformity is, why you should care, and what it means for your organization.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5fe939e5b6901b29b8dfb652:61b3c06d44720d728eee53b0"
   },
   "nice": {
     "title": "The Niceties That Matter",
-    "date": "2021-11-09",
-    "url": "https://behzod.com/blog/the-niceties-that-matter"
+    "slug": "the-niceties-that-matter",
+    "date": "2021-11-09T14:17:00-08:00",
+    "description": "We have limited time here and there's really no reason not to make it a little better for everyone you interact with.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:618c44dcb342ba27857d8176"
   },
   "patina": {
     "title": "What does digital patina look like?",
-    "date": "2021-10-21",
-    "url": "https://behzod.com/blog/lkc9j9zak9zos0kb1iw66b415x872s"
+    "slug": "what-does-digital-patina-look-like",
+    "date": "2021-10-21T14:19:00-07:00",
+    "description": "What would it look like if our digital possessions showed the marks of use?",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:618c457d5dfff36320d9be69"
   },
   "resilience": {
     "title": "Resilience and Growth",
-    "date": "2021-10-04",
-    "url": "https://behzod.com/blog/resilience-and-growth"
+    "slug": "resilience-and-growth",
+    "date": "2021-10-04T14:23:00-07:00",
+    "description": "Resilience in some ways can be a double-edged sword, both helping you deal with difficult situations that arise, as well as shielding you from friction.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:618c46450c0464175dd21d31"
   },
   "pictures": {
     "title": "Fragmented Photos and Forced Viewing",
-    "date": "2021-09-16",
-    "url": "https://behzod.com/blog/fragmented-photos-and-forced-viewing-1"
+    "slug": "fragmented-photos-and-forced-viewing",
+    "date": "2021-09-16T08:03:00-07:00",
+    "description": "What happens when a photograph is too wide for the screen?",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:61496da6284e044a6fc62c55"
   },
   "review1": {
     "title": "Yet Another Year in Review – Year 01",
-    "date": "2021-07-31",
-    "url": "https://behzod.com/blog/yet-another-year-in-review-year-01"
+    "slug": "yet-another-year-in-review-year-01",
+    "date": "2021-07-31T20:51:59-07:00",
+    "description": "A broad and deep look at where things started, where I'm at today, and where I'm hoping to go.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:61061a5f005cc607ae0d38b5"
   },
   "seattle": {
     "title": "The Seattle Music Scene",
-    "date": "2021-07-29",
-    "url": "https://behzod.com/blog/the-seattle-music-scene"
+    "slug": "the-seattle-music-scene",
+    "date": "2021-07-29T22:44:51-07:00",
+    "description": "Community is about empowerment. Good communities not only make space for who you are today, but they help you see and realize the person that you want to be tomorrow.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:610391d313c2f47d792e70cf"
   },
   "bike": {
     "title": "After School Bike Rides",
-    "date": "2021-07-15",
-    "url": "https://behzod.com/blog/after-school-bike-rides"
+    "slug": "after-school-bike-rides",
+    "date": "2020-07-15T13:42:00-07:00",
+    "description": "Riding through the Marin Headlands and remembering what it felt like to ride after school with no particular destination.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:5faefdcf64ed98299016c90f"
   },
   "fashion": {
     "title": "Intellectual Honesty in Fashion",
-    "date": "2021-07-08",
-    "url": "https://behzod.com/blog/intellectual-honesty-in-fashion"
+    "slug": "intellectual-honesty-in-fashion",
+    "date": "2021-07-08T10:26:03-07:00",
+    "description": "You know what’s better than carrying your jacket? Slinging it across your back. You know what's better than wearing a belt (most of the time)? A drawstring.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:60e7352cc51dbe579c6c029a"
   },
   "micro": {
     "title": "Microdosing Friendship",
-    "date": "2021-05-31",
-    "url": "https://behzod.com/blog/microdosing-friendship"
+    "slug": "microdosing-friendship",
+    "date": "2021-05-31T09:57:00-07:00",
+    "description": "Prompted by Kat Vellos, I ask the question \"what relationships have you reconsidered, redesigned, and redefined over the past 18 months?\"",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:60b66710334adb0087eac20a"
   },
   "energy": {
     "title": "Energy Surfing",
-    "date": "2021-05-06",
-    "url": "https://behzod.com/blog/energy-surfing"
+    "slug": "energy-surfing",
+    "date": "2021-05-06T15:17:00-07:00",
+    "description": "\"You have to ride the waves you're given.\"",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:60a43d012a6da21643acb8c4"
   },
   "covid": {
     "title": "Work in a World after COVID-19",
-    "date": "2021-04-09",
-    "url": "https://behzod.com/blog/work-in-a-world-after-covid-19"
+    "slug": "work-in-a-world-after-covid-19",
+    "date": "2021-04-09T11:53:30-07:00",
+    "description": "Exploring dichotomies in communication and labor that help me think about what work looks like in the future.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6070a2aaec56891a6e5c7e9f"
   },
   "acts": {
     "title": "Small Acts of Support",
-    "date": "2021-04-01",
-    "url": "https://behzod.com/blog/small-acts-of-support"
+    "slug": "small-acts-of-support",
+    "date": "2021-04-01T13:12:28-07:00",
+    "description": "An intro to the 4/1 MAEKAN Briefing about a nice way of uplifting one another with an unorthodox way of sharing music.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6066292d70bfa6194f670bd2"
   },
   "home": {
     "title": "The Disorientation of Being Home",
-    "date": "2021-03-21",
-    "url": "https://behzod.com/blog/the-disorientation-of-being-home"
+    "slug": "the-disorientation-of-being-home",
+    "date": "2021-03-12T17:06:17-08:00",
+    "description": "Reflections on returning to Seattle after being away for nearly 10 years.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:604c1009b117690573874777"
   },
   "friction": {
     "title": "Meaningful Friction",
-    "date": "2021-02-18",
-    "url": "https://behzod.com/blog/meaningful-friction"
+    "slug": "meaningful-friction",
+    "date": "2021-02-18T08:04:00-08:00",
+    "description": "\"Where might meaningful friction be welcome in your life?\"",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:602f47ead047734047e665e8"
   },
   "phrases": {
     "title": "Well-Worn Phrases",
-    "date": "2021-02-10",
-    "url": "https://behzod.com/blog/well-worn-phrases"
+    "slug": "well-worn-phrases",
+    "date": "2021-02-10T20:47:19-08:00",
+    "description": "Inspired by Lauren Serota’s “words we don’t have,” this is a list of terms and phrases I find myself using on a regular basis. I imagine this will ebb and flow - as language does - but I wanted to make a record of these here.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6024b6d79ce8df19c834852d"
   },
   "tools": {
     "title": "Tools are Divisive",
-    "date": "2021-01-24",
-    "url": "https://behzod.com/organizations-as-ecosystems/tools-are-divisive"
+    "slug": "tools-are-divisive",
+    "date": "2021-01-24T14:23:55-08:00",
+    "description": "End users and SDMs prioritize different organizational pace layers when they make decisions, especially about tools.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5fe939e5b6901b29b8dfb652:600df37ca597784f94cefc5e"
   },
   "debt": {
     "title": "Debt and Time",
-    "date": "2021-01-23",
-    "url": "https://behzod.com/organizations-as-ecosystems/debt-and-time"
+    "slug": "debt-and-time",
+    "date": "2021-01-23T15:49:53-08:00",
+    "description": "Reflections on Clay Parker Jones' \"Onward\" and the way certain forms of debt are only visible on certain time scales.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5fe939e5b6901b29b8dfb652:600cb6215e998e7830fc4d65"
   },
   "layers": {
     "title": "Dancing with Pace Layers",
-    "date": "2021-01-21",
-    "url": "https://behzod.com/organizations-as-ecosystems/dancing-with-pace-layers"
+    "slug": "dancing-with-pace-layers",
+    "date": "2021-01-21T09:59:00-08:00",
+    "description": "What are the pace layers of an organization? Reflections on Stewart Brand's concept of Pace Layers and Donella Meadows' \"Dancing with Systems.\"",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5fe939e5b6901b29b8dfb652:600a5f1aa5a872396bf43456"
   },
   "collab": {
     "title": "What does collaboration feel like?",
-    "date": "2021-01-15",
-    "url": "https://behzod.com/blog/what-does-collaboration-feel-like"
+    "slug": "what-does-collaboration-feel-like",
+    "date": "2021-01-15T10:13:20-08:00",
+    "description": "Sharing reflections from January 15th’s Critical Business Salon with Nitzan Hermon.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:6001db40a953dc2695921b46"
   },
   "welcome": {
     "title": "Welcome to Organizations as Ecosystems",
-    "date": "2021-01-11",
-    "url": "https://behzod.com/organizations-as-ecosystems/welcome-to-organizations-as-ecosystems"
+    "slug": "welcome-to-organizations-as-ecosystems",
+    "date": "2021-01-11T07:55:00-08:00",
+    "description": "OAE is my exploration into the way that human and non-human actors work and work together, where I’ll use a variety of lenses and metaphors taken from other disciplines.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5fe939e5b6901b29b8dfb652:5fe939e5b6901b29b8dfb657"
   },
   "nos": {
     "title": "Hard and Fast No’s",
-    "date": "2020-09-22",
-    "url": "https://behzod.com/blog/hard-and-fast-nos"
+    "slug": "hard-and-fast-nos",
+    "date": "2020-09-22T21:12:29-07:00",
+    "description": "How I learned to say no to work when I started Yet Another Studio.",
+    "guid": "5f4ab14fd0919b38d22dd2a4:5f4ac7737c705f134131b622:5f6ac80f6a67226d08ee6d3b"
   }
 }

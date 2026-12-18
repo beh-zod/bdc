@@ -106,8 +106,8 @@ header { border-bottom: 1px solid var(--faint) }
 footer { border-top: 1px solid var(--faint); margin-top: clamp(56px, 7vw, 96px); padding-bottom: 34px }
 nav { gap: clamp(16px, 3vw, 36px); letter-spacing: .08em; text-transform: uppercase }
 header a, footer a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none }
-nav [aria-current="page"] { position: relative }
-nav [aria-current="page"]::after {
+nav [aria-current] { position: relative }
+nav [aria-current]::after {
   content: "";
   position: absolute;
   inset: auto 0 8px;
@@ -180,9 +180,25 @@ main { margin: auto; max-width: 680px }
 .modes, .years { display: flex; align-items: center; gap: clamp(15px, 3vw, 24px); flex-wrap: wrap; color: var(--muted) }
 .years { margin: 13px 0 9px; gap: clamp(14px, 4vw, 34px) }
 button[aria-pressed=true] { color: var(--pink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px }
-html.enhanced .view > h3, html.enhanced [data-list] > h3,
+html.enhanced .view > h3, html.enhanced .one-year [data-list] > h3,
 html:not(.enhanced) .years, html:not(.enhanced) .modes { display: none }
 html:not(.enhanced) .archive h3 { margin-top: 22px }
+.archive { scroll-margin-top: 24px }
+[data-list] > h3 {
+  font: 400 var(--size-label)/1.5 var(--font-label);
+  letter-spacing: 0;
+  color: var(--muted);
+  margin: 14px 0 6px;
+}
+[data-list] + [data-list] > h3 {
+  border-top: 1px solid var(--faint);
+  margin-top: 24px;
+  padding-top: 22px;
+}
+.inside h3 { margin-top: 22px }
+.inside ol { margin: 12px 0; padding-left: 1.5em }
+.inside ol li + li { margin-top: 10px }
+.inside ol li::marker { color: var(--muted); font: 400 var(--size-label) var(--font-label) }
 .view { margin-top: 10px }
 details { border-bottom: 1px solid var(--faint); scroll-margin-top: 24px }
 details:last-child { border-bottom: none }
@@ -200,6 +216,44 @@ figure { margin-top: 38px }
 .frames img { display: block; width: 100%; min-width: 0; height: auto }
 figcaption { margin-top: 12px; gap: 6px }
 
+/* Reading pages */
+.dateline {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font: 400 var(--size-label)/1.6 var(--font-label);
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.dateline a { text-decoration: none; padding-block: 11px }
+.dateline a:hover { text-decoration: underline }
+#essay { padding-top: clamp(24px, 4vw, 48px); overflow-wrap: anywhere }
+#essay h1 { line-height: 1.09; margin-bottom: clamp(28px, 4vw, 40px) }
+.prose > * { margin: 0 }
+.prose > * + * { margin-top: 1.4em }
+.prose :is(h2,h3,h4) { line-height: 1.22; margin-top: 2em }
+.prose h2 { margin-top: 1.7em }
+.prose h4 { font-size: inherit; font-weight: var(--weight-subheading); font-style: italic }
+.prose :is(h2,h3,h4) + * { margin-top: .8em }
+.prose strong { font-weight: 550 }
+.prose :is(ol,ul) { padding-left: 1.4em }
+.prose li + li, .prose li > :is(ol,ul) { margin-top: .55em }
+.prose li::marker { color: var(--pink) }
+.prose blockquote { border-left: 2px solid var(--pink); padding-left: 1.2em; margin-inline: 0 }
+.prose hr { border: 0; border-top: 1px solid var(--faint); margin-block: 2em }
+.prose figure, .gallery { margin-block: 2em }
+.prose figure:first-child { margin-top: 0 }
+.prose figure a, .gallery a { display: block; cursor: zoom-in }
+.prose img { display: block; max-width: 100%; height: auto; margin-inline: auto }
+.prose figure img { max-height: 85vh; width: auto; object-fit: contain }
+.prose figcaption { display: block }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.related h2 { margin: 9px 0 16px; line-height: 1.18 }
+.related h2 a { color: var(--pink); text-decoration: none }
+.related h2 a:hover { text-decoration: underline }
+
 @media (max-width: 767px) {
   #home h1, .motto { line-height: 1.05 }
   .site { width: 88% }
@@ -209,6 +263,10 @@ figcaption { margin-top: 12px; gap: 6px }
   .title { margin-bottom: 24px; gap: 6px 12px }
   .motto { margin-bottom: 28px }
   .years, .modes { gap: 5px; justify-content: space-between }
+  .years { flex-wrap: nowrap; overflow-x: auto; margin-inline: -6px; padding-inline: 6px }
+  .years button { min-width: 32px }
+  .dateline { margin-bottom: 12px }
+  .gallery { gap: 6px }
   .sectionTop { display: block }
   .inside { padding-left: 8px }
   .row { gap: 13px }
