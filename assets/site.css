@@ -25,15 +25,14 @@
   --font-text: Geist, Arial, Helvetica, sans-serif;
   --font-label: 'Geist Mono', 'Courier New', monospace;
   --font-voice: Georgia, 'Times New Roman', serif;
-  --size-statement: clamp(38px, 5vw, 60px);
-  --size-heading: 36px;
-  --size-subheading: 26px;
-  --size-minor-heading: 20px;
-  --size-body: 18px;
-  --size-label: 13px;
+  --size-statement: 3rem;
+  --size-heading: 1.75rem;
+  --size-body: 1.125rem;
+  --size-label: .8125rem;
   /* Slightly lighter cuts for light text on a dark surface. */
   --weight-statement: 550;
   --weight-heading: 450;
+  --weight-subheading: 475;
   --weight-list: 425;
   --weight-body: 375;
   --paper: #111;
@@ -45,9 +44,9 @@
 }
 @media (max-width: 767px) {
   :root {
-    --size-body: 17px;
-    --size-heading: 30px;
-    --size-subheading: 24px;
+    --size-statement: 2.25rem;
+    --size-heading: 1.5rem;
+    --size-body: 1.0625rem;
   }
 }
 
@@ -66,9 +65,10 @@ h1, h2, h3 { font-weight: var(--weight-heading); letter-spacing: -.025em; text-w
 h1 { font-size: var(--size-statement); line-height: 1.04 }
 h2 { font-size: var(--size-heading); line-height: 1.05; margin-bottom: 24px }
 h3, .principle {
-  font-size: var(--size-subheading);
-  line-height: 1.1;
-  letter-spacing: -.018em;
+  font-size: var(--size-body);
+  font-weight: var(--weight-subheading);
+  line-height: 1.35;
+  letter-spacing: -.008em;
   margin-bottom: 0;
   text-wrap: pretty;
 }
@@ -114,12 +114,12 @@ nav [aria-current="page"]::after {
   height: 2px;
   background: var(--pink);
 }
-.name { font: var(--weight-heading) var(--size-minor-heading)/1.2 var(--font-text); letter-spacing: -.018em }
+.name { font: var(--weight-heading) var(--size-body)/1.2 var(--font-text); letter-spacing: -.018em }
 .place, .count, small, figcaption, .shuffle, .caption { color: var(--muted) }
 main { margin: auto; max-width: 680px }
 .page { padding-top: clamp(48px, 6.4vw, 72px); outline: none }
 .title { display: flex; align-items: baseline; gap: 8px 17px; flex-wrap: wrap; margin-bottom: 28px }
-.pronunciation { font: italic var(--weight-body) var(--size-body)/1.4 var(--font-text); color: var(--muted); white-space: nowrap }
+.pronunciation { font: italic 400 var(--size-label)/1.4 var(--font-text); color: var(--muted); white-space: nowrap }
 
 /* The two-line opening follows the Studio's homepage statement. */
 #home .title { margin-bottom: 0 }
@@ -133,13 +133,13 @@ main { margin: auto; max-width: 680px }
 .motto em, .pair h2 em { font-family: var(--font-voice); font-weight: 400 }
 .motto + .lead { margin-top: 0 }
 .place + .lead { margin-top: 12px }
-#bio .lead { font-size: var(--size-minor-heading); font-weight: var(--weight-heading); letter-spacing: -.018em }
+#bio .lead { font-weight: var(--weight-heading); letter-spacing: -.018em }
 
 .block { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--faint) }
 .entry, #introductions { scroll-margin-top: 32px }
-.entry h3 + p, .entry .principle + p { margin-top: 10px }
+.entry > h3, .entry .principle { margin-bottom: 6px }
 .entry + .entry { margin-top: 32px }
-.qtop { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 10px }
+.qtop { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 6px }
 .read { white-space: nowrap; color: var(--pink); text-decoration: none }
 .read:hover { text-decoration: underline }
 .notes { margin-top: 8px; padding-left: 1.3em }
@@ -173,7 +173,7 @@ main { margin: auto; max-width: 680px }
 .pair h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px }
 .pair h2 em { color: var(--muted) }
 .shuffle { margin-top: 4px }
-.shuffle span { vertical-align: middle; font-size: 1.3em; margin-left: 3px }
+.shuffle span { vertical-align: middle; margin-left: 3px }
 .archive { margin-top: 24px; padding-top: 27px }
 .sectionTop { gap: 8px 24px }
 .sectionTop h2 { margin: 0 }
@@ -189,7 +189,7 @@ details:last-child { border-bottom: none }
 summary { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; list-style: none; line-height: 1.4; font-weight: var(--weight-list) }
 summary::-webkit-details-marker { display: none }
 .count { margin-left: auto }
-summary::after { content: '+'; color: var(--pink); font: 400 20px/1 var(--font-label); width: 16px; text-align: center }
+summary::after { content: '+'; color: var(--pink); font: 400 var(--size-body)/1 var(--font-label); width: 16px; text-align: center }
 details[open] summary { color: var(--pink) }
 details[open] summary::after { content: '−' }
 .inside { padding: 0 0 20px 19px }
@@ -216,15 +216,13 @@ figcaption { margin-top: 12px; gap: 6px }
   .archive { margin-top: 17px }
   .questions .entry { display: flex; flex-direction: column }
   .qtop { display: contents }
-  .qtop h3 { margin-bottom: 10px }
+  .qtop h3 { margin-bottom: 6px }
   .read { order: 1; display: flex; align-items: center; align-self: start; gap: .35em; min-height: 44px }
   .questions .entry + .entry { margin-top: 16px }
 }
 @media (max-width: 490px) {
   header { column-gap: 10px }
   nav { gap: 12px }
-  .name { font-size: var(--size-body) }
-  .pronunciation { font-size: 14px }
 }
 @media (max-width: 365px) {
   header nav { width: 100% }
