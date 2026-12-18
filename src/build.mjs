@@ -18,7 +18,7 @@ const pages = [
 
 const cards = {
   home: ['home.png', 'Hi, I’m Behzod. I’m long humanity.'],
-  writing: ['writing.png', 'I like introducing my friends to each other. I thought I’d try it with my essays.'],
+  writing: ['writing.png', 'I like introducing my friends to each other, so I thought I’d try it with my essays.'],
   photography: ['photography.jpg', 'Catherine Ko Chen in her studio, Max and Dhrithi at their wedding, and a cyclist riding through the trees.'],
   now: ['now.png', 'Now in Seattle. What’s worth bringing people together for?']
 };

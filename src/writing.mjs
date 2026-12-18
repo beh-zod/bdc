@@ -101,7 +101,7 @@ export function writing() {
   </div>`);
 
   return `<div class="title"><h1>Writing</h1></div>
-  <p>I like introducing my friends to each other. I thought I’d try it with my essays.</p>
+  <p>I like introducing my friends to each other, so I thought I’d try it with my essays.</p>
   <div id="pairings" aria-live="polite" aria-atomic="true">
     ${pairings.map(pairing).join('\n')}
   </div>

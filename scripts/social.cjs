@@ -63,8 +63,8 @@ async function main() {
     line(90, 422, 122, [['I’m ', heading], ['long ', heading, pink], ['humanity', italic, pink], ['.', italic]]));
   await card('writing',
     line(90, 192, 98, [['I like introducing my', body]]) +
-    line(90, 297, 98, [['friends to each other.', body]]) +
-    line(90, 402, 98, [['I thought I’d try it', body]]) +
+    line(90, 297, 98, [['friends to each other,', body]]) +
+    line(90, 402, 98, [['so I thought I’d try it', body]]) +
     line(90, 507, 98, [['with ', body], ['my essays.', italic, pink]]));
   await card('now',
     `<circle cx="107" cy="172" r="12" fill="${pink}"/>` +
