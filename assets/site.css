@@ -106,7 +106,14 @@ header { border-bottom: 1px solid var(--faint) }
 footer { border-top: 1px solid var(--faint); margin-top: clamp(56px, 7vw, 96px); padding-bottom: 34px }
 nav { gap: clamp(16px, 3vw, 36px); letter-spacing: .08em; text-transform: uppercase }
 header a, footer a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none }
-nav [aria-current="page"] { box-shadow: inset 0 -2px var(--pink) }
+nav [aria-current="page"] { position: relative }
+nav [aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 8px;
+  height: 2px;
+  background: var(--pink);
+}
 .name { font: var(--weight-heading) var(--size-minor-heading)/1.2 var(--font-text); letter-spacing: -.018em }
 .place, .count, small, figcaption, .shuffle, .caption { color: var(--muted) }
 main { margin: auto; max-width: 680px }
