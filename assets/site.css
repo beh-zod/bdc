@@ -229,14 +229,42 @@ figcaption { margin-top: 12px; gap: 6px }
 }
 .dateline a { text-decoration: none; padding-block: 11px }
 .dateline a:hover { text-decoration: underline }
-#essay { padding-top: clamp(24px, 4vw, 48px); overflow-wrap: anywhere }
-#essay h1 { line-height: 1.09; margin-bottom: clamp(28px, 4vw, 40px) }
+#essay {
+  --size-subsection: 1.375rem;
+  padding-top: clamp(24px, 4vw, 48px);
+  overflow-wrap: anywhere;
+}
+#essay h1 {
+  font-size: var(--size-statement);
+  line-height: 1.09;
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
 .prose > * { margin: 0 }
 .prose > * + * { margin-top: 1.4em }
-.prose :is(h2,h3,h4) { line-height: 1.22; margin-top: 2em }
-.prose h2 { margin-top: 1.7em }
-.prose h4 { font-size: inherit; font-weight: var(--weight-subheading); font-style: italic }
-.prose :is(h2,h3,h4) + * { margin-top: .8em }
+.prose :is(h2,h3,h4) { text-wrap: balance; scroll-margin-top: 3rem }
+.prose h2 {
+  font-size: var(--size-heading);
+  line-height: 1.22;
+  margin-top: 1.7em;
+}
+.prose h3 {
+  font-size: var(--size-subsection);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  margin-top: 1.8em;
+}
+.prose h4 {
+  font-size: var(--size-body);
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.008em;
+  margin-top: 1.6em;
+}
+.prose > :first-child { margin-top: 0 }
+.prose h2 + * { margin-top: .8em }
+.prose h3 + * { margin-top: .6em }
+.prose h4 + * { margin-top: .5em }
 .prose strong { font-weight: 550 }
 .prose :is(ol,ul) { padding-left: 1.4em }
 .prose li + li, .prose li > :is(ol,ul) { margin-top: .55em }
@@ -244,7 +272,6 @@ figcaption { margin-top: 12px; gap: 6px }
 .prose blockquote { border-left: 2px solid var(--pink); padding-left: 1.2em; margin-inline: 0 }
 .prose hr { border: 0; border-top: 1px solid var(--faint); margin-block: 2em }
 .prose figure, .gallery { margin-block: 2em }
-.prose figure:first-child { margin-top: 0 }
 .prose figure a, .gallery a { display: block; cursor: zoom-in }
 .prose img { display: block; max-width: 100%; height: auto; margin-inline: auto }
 /* Keep the HTML width so the browser reserves space before lazy images load. */
@@ -256,6 +283,7 @@ figcaption { margin-top: 12px; gap: 6px }
 .related h2 a:hover { text-decoration: underline }
 
 @media (max-width: 767px) {
+  #essay { --size-subsection: 1.25rem }
   #home h1, .motto { line-height: 1.05 }
   .site { width: 88% }
   nav { letter-spacing: 0; text-transform: none }

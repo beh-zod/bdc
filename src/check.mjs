@@ -22,6 +22,12 @@ for (const route of routes) {
   assert.equal(html.includes('noindex'), process.env.INDEX_SITE !== 'true' || route === '/404', route);
   if (route.startsWith('/writing/')) {
     assert(html.includes('<article>') && html.includes('<time datetime='));
+    const article = html.split('<article>')[1].split('</article>')[0];
+    const levels = matches(article, /<h([1-6])\b/g).map(Number);
+    assert.equal(levels[0], 1, `Missing essay title at ${route}`);
+    for (let i = 1; i < levels.length; i++) {
+      assert(levels[i] <= levels[i - 1] + 1, `Skipped heading level at ${route} before H${levels[i]}`);
+    }
     assert(!/squarespace-cdn|<script|sqs-block/i.test(html), route);
     for (const srcset of matches(html, / srcset="([^"]+)"/g)) {
       for (const src of srcset.split(', ')) assert(existsSync('dist' + src.split(' ')[0]), src);
