@@ -99,6 +99,7 @@
     {
       "id": "organizations-as-ecosystems",
       "title": "Organizations as Ecosystems",
+      "order": "manual",
       "intro": "Five essays on how organizations notice things, learn, and change. I’d read these in order.",
       "continuation": {
         "text": "This line of inquiry continues in",

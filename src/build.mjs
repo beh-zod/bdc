@@ -61,7 +61,7 @@ function document(id, title, description, path, body, date) {
   <div class="site">
     <header>
       ${nav('home', 'Behzod', 'name')}
-      <nav aria-label="Main">${nav('now','Now')}${nav('writing','Writing')}${nav('photography','Photography')}</nav>
+      <nav aria-label="Main">${nav('writing','Writing')}${nav('photography','Photography')}${nav('now','Now')}</nav>
     </header>
     <main class="page" id="${id}" tabindex="-1">
       ${body}

@@ -87,7 +87,9 @@ function byYear() {
 }
 
 export function writing() {
-  const byCollection = collections.map(list => readingList({ ...list, essays: newestFirst(list.essays) }));
+  const byCollection = collections.map(list => readingList(
+    list.order === 'manual' ? list : { ...list, essays: newestFirst(list.essays) }
+  ));
   const modes = [
     ['year', 'By year', byYear()],
     ['question', 'By question', questions.map(readingList).join('\n')],
