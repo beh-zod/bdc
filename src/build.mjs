@@ -100,7 +100,7 @@ function document(id, title, description, path, body, date) {
       ${body}
     </main>
     <footer>
-      <a href="mailto:b@behzod.com">cold emails welcome</a>
+      <a href="mailto:b@behzod.com">Cold emails welcome!</a>
       <nav aria-label="More about Behzod">${nav('principles','Principles')}${nav('bio','Bio')}</nav>
     </footer>
   </div>
