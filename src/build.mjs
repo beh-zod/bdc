@@ -32,7 +32,7 @@ function document(id, title, description) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#111112">
+  <meta name="theme-color" content="#111">
   <title>${name}</title>
   <meta name="description" content="${description}">
   <meta property="og:title" content="${name}">

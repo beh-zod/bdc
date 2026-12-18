@@ -31,9 +31,14 @@
   --size-minor-heading: 20px;
   --size-body: 18px;
   --size-label: 13px;
-  --paper: #111112;
+  /* Slightly lighter cuts for light text on a dark surface. */
+  --weight-statement: 550;
+  --weight-heading: 450;
+  --weight-list: 425;
+  --weight-body: 375;
+  --paper: #111;
   --ink: #f4f2ec;
-  --pink: #ff78b8;
+  --pink: #ff0099;
   --muted: #b4b1b2;
   --faint: #3b393d;
   color-scheme: dark;
@@ -49,17 +54,21 @@
 * { box-sizing: border-box }
 html { background: var(--paper); color: var(--ink); text-size-adjust: 100%; -webkit-text-size-adjust: 100% }
 body, h1, h2, h3, p, ul, figure { margin: 0; padding: 0 }
-body { font: 400 var(--size-body)/1.6 var(--font-text) }
-::selection { background: #ffd6ee; color: var(--paper) }
+body {
+  font: var(--weight-body) var(--size-body)/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: var(--pink); color: var(--paper) }
 [hidden] { display: none !important }
 
-h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; text-wrap: balance }
+h1, h2, h3 { font-weight: var(--weight-heading); letter-spacing: -.025em; text-wrap: balance }
 h1 { font-size: var(--size-statement); line-height: 1.04 }
 h2 { font-size: var(--size-heading); line-height: 1.05; margin-bottom: 24px }
 h3, .principle {
   font-size: var(--size-subheading);
   line-height: 1.1;
-  letter-spacing: -.025em;
+  letter-spacing: -.018em;
   margin-bottom: 0;
   text-wrap: pretty;
 }
@@ -98,18 +107,18 @@ footer { border-top: 1px solid var(--faint); margin-top: clamp(56px, 7vw, 96px);
 nav { gap: clamp(16px, 3vw, 36px); letter-spacing: .08em; text-transform: uppercase }
 header a, footer a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none }
 nav [aria-current="page"] { box-shadow: inset 0 -2px var(--pink) }
-.name { font: 500 var(--size-minor-heading)/1.2 var(--font-text); letter-spacing: -.025em }
+.name { font: var(--weight-heading) var(--size-minor-heading)/1.2 var(--font-text); letter-spacing: -.018em }
 .place, .count, small, figcaption, .shuffle, .caption { color: var(--muted) }
 main { margin: auto; max-width: 680px }
 .page { padding-top: clamp(48px, 6.4vw, 72px); outline: none }
 .title { display: flex; align-items: baseline; gap: 8px 17px; flex-wrap: wrap; margin-bottom: 28px }
-.pronunciation { font: italic 400 var(--size-body)/1.4 var(--font-text); color: var(--muted); white-space: nowrap }
+.pronunciation { font: italic var(--weight-body) var(--size-body)/1.4 var(--font-text); color: var(--muted); white-space: nowrap }
 
 /* The two-line opening follows the Studio's homepage statement. */
 #home .title { margin-bottom: 0 }
 #home h1, .motto {
-  font: 650 var(--size-statement)/1 var(--font-text);
-  letter-spacing: -.045em;
+  font: var(--weight-statement) var(--size-statement)/1 var(--font-text);
+  letter-spacing: -.035em;
 }
 .motto { margin-bottom: 36px }
 .motto a { color: var(--pink); text-decoration: none }
@@ -117,7 +126,7 @@ main { margin: auto; max-width: 680px }
 .motto em, .pair h2 em { font-family: var(--font-voice); font-weight: 400 }
 .motto + .lead { margin-top: 0 }
 .place + .lead { margin-top: 12px }
-#bio .lead { font-size: var(--size-minor-heading); font-weight: 500; letter-spacing: -.025em }
+#bio .lead { font-size: var(--size-minor-heading); font-weight: var(--weight-heading); letter-spacing: -.018em }
 
 .block { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--faint) }
 .entry, #introductions { scroll-margin-top: 32px }
@@ -131,7 +140,7 @@ main { margin: auto; max-width: 680px }
 .notes li + li { margin-top: 10px }
 .notes li::marker { color: var(--pink) }
 .more { margin-top: 18px }
-.more a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 500 }
+.more a { display: inline-flex; min-height: 44px; align-items: center; font-weight: var(--weight-list) }
 
 /* Lists and archive */
 .rows { list-style: none }
@@ -143,7 +152,7 @@ main { margin: auto; max-width: 680px }
   min-height: 44px;
   padding: 9px 0;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: var(--weight-list);
   line-height: 1.4;
 }
 .rows small { white-space: nowrap }
@@ -170,7 +179,7 @@ html:not(.enhanced) .archive h3 { margin-top: 22px }
 .view { margin-top: 10px }
 details { border-bottom: 1px solid var(--faint); scroll-margin-top: 24px }
 details:last-child { border-bottom: none }
-summary { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; list-style: none; line-height: 1.4; font-weight: 500 }
+summary { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; list-style: none; line-height: 1.4; font-weight: var(--weight-list) }
 summary::-webkit-details-marker { display: none }
 .count { margin-left: auto }
 summary::after { content: '+'; color: var(--pink); font: 400 20px/1 var(--font-label); width: 16px; text-align: center }
