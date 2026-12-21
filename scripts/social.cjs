@@ -73,9 +73,11 @@ async function main() {
     line(90, 447, 102, [['people ', body], ['together', italic, pink], [' for?', body]]));
   await photography();
 
-  const mark = line(100, 427, 474, [['b', geist.getVariation({ wght: 700 }), pink]]);
   for (const [name, size] of [['icon', 192], ['apple-touch-icon', 180], ['favicon', 32]]) {
-    await surface(512, 512, mark).resize(size).png().toFile('assets/' + name + '.png');
+    const icon = sharp('scripts/Behzod_dots.webp').resize(size, size);
+    // Keep the white dots from blending into the black background at tab size.
+    if (name === 'favicon') icon.gamma();
+    await icon.png().toFile('assets/' + name + '.png');
   }
 }
 

@@ -78,7 +78,8 @@ for (const [route, { html }] of pages) {
   for (const href of matches(html, / (?:href|src)="([^"]+)"/g)) {
     assert(!/^(?:https?:\/\/(?:www\.)?behzod\.com)?\/(?:blog|oae|organizations-as-ecosystems|angel|now-ish)(?:[?#/]|$)/.test(href), `Legacy URL ${href} on ${route}`);
     if (/^(?:https?:|mailto:)/.test(href) || href === analytics || href === '/_vercel/speed-insights/script.js') continue; // Served by Vercel.
-    const [path, hash] = href.split('#');
+    const [url, hash] = href.split('#');
+    const path = url.split('?')[0];
     const target = pages.get(path || route);
     if (target) {
       assert(!hash || target.ids.includes(hash), `Broken fragment ${href} on ${route}`);

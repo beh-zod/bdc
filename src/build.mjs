@@ -73,9 +73,9 @@ function document(id, title, description, path, body, date) {
   ${id === '404' ? '' : `<link rel="canonical" href="${canonical}">
   <meta property="og:url" content="${canonical}">`}
   <link rel="alternate" type="application/rss+xml" title="Writing by Behzod Sirjani" href="/writing/feed.xml">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=dots">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon.png?v=dots">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=dots">
   <meta name="theme-color" content="#111">
   <title>${escape(name)}</title>
   <meta name="description" content="${escape(description)}">
